@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Newsreader, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import SiteAnalytics from "@/components/layout/SiteAnalytics";
 import { VillageProvider } from "@/components/village/VillageProvider";
 import VillageDock from "@/components/village/VillageDock";
@@ -8,17 +8,20 @@ import Footer from "@/components/layout/Footer";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  weight: ["300", "400", "500", "600"],
+// Use the same Latin variable fonts in every build without a network fetch.
+const newsreader = localFont({
+  src: [
+    { path: "./fonts/newsreader.woff2", weight: "300 600", style: "normal" },
+    { path: "./fonts/newsreader-italic.woff2", weight: "300 600", style: "italic" },
+  ],
+  adjustFontFallback: "Times New Roman",
   variable: "--font-newsreader",
   display: "swap",
 });
 
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+const jakarta = localFont({
+  src: "./fonts/plus-jakarta-sans.woff2",
+  weight: "300 600",
   variable: "--font-jakarta",
   display: "swap",
 });
