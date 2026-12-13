@@ -1,3 +1,4 @@
+import AskSomeone from "./AskSomeone";
 import { existingSupport } from "@/content/existing-support";
 import ArrowUpRight from "@/components/ui/ArrowUpRight";
 
@@ -12,8 +13,9 @@ export default function ServiceSources({
   if (!sources.length) return null;
   return (
     <div className={compact ? "service-sources-compact" : "service-sources"}>
+      <AskSomeone slug={slug}/>
       <p className="text-[10px] uppercase tracking-[.18em] text-text-sage font-semibold mb-3">
-        An independent service to explore
+        Independent options
       </p>
       {sources.map((source) => (
         <div key={source.href} className="village-source-card">

@@ -17,6 +17,7 @@ const serviceLinks = services.map((s) => ({
 const mainLinks = [
   { label: "Services", href: "/services" },
   { label: "How it works", href: "/how-it-works" },
+  { label: "Planner", href: "/mobile-app" },
   { label: "Costs", href: "/pricing" },
   { label: "About", href: "/about" },
 ];

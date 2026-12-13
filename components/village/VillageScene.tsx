@@ -38,14 +38,13 @@ export default function VillageScene({
     >
       <div className="village-lights-atmosphere" aria-hidden="true" />
       <div className="village-lights-heading">
-        <p className="village-lights-eyebrow">A little help, all around you</p>
         <h2 className="village-lights-title">
           {review ? "Your circle of support." : "Light up your village."}
         </h2>
         <VillageInteractionHint id={`${captionId}-hint`}>
           {review
             ? "a light to explore your support."
-            : "any circle to choose your support."}
+            : "a circle to save it. Again to remove it."}
         </VillageInteractionHint>
       </div>
       <div
@@ -150,7 +149,11 @@ export default function VillageScene({
           );
         })}
       </div>
-      <figcaption id={captionId} className="village-light-caption">
+      <figcaption
+        id={captionId}
+        aria-live="polite"
+        className={home ? "sr-only" : "village-light-caption"}
+      >
         <span className="village-light-caption-title font-heading">
           {recentService
             ? `${recentService.shortTitle} ${lastChange?.added ? "added to" : "removed from"} your village.`
@@ -172,7 +175,7 @@ export default function VillageScene({
             href={count ? "/my-village" : "/services"}
             data-ready={count > 0}
           >
-            <span>{count ? "Explore my village" : "Browse support first"}</span>
+            <span>{count ? "Open my village" : "See all services"}</span>
             <span className="village-light-next-end">
               {count > 0 && (
                 <span className="village-light-next-count">

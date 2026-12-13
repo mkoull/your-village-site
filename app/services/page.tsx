@@ -1,4 +1,6 @@
 "use client";
+import { matchesSupport } from "@/content/practical-help";
+
 import { useRef } from "react";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
@@ -30,19 +32,7 @@ export default function ServicesPage() {
   const filtered = services.filter(
     (service) =>
       (filter === "all" || service.category === filter) &&
-      [
-        service.title,
-        service.tagline,
-        service.description,
-        service.need,
-        ...service.features,
-        ...existingSupport
-          .filter((source) => source.serviceSlug === service.slug)
-          .map((source) => `${source.name} ${source.description}`),
-      ]
-        .join(" ")
-        .toLowerCase()
-        .includes(query.trim().toLowerCase()),
+      matchesSupport(service, query, existingSupport),
   );
   return (
     <div className="catalogue-page pt-28 md:pt-36">
@@ -96,7 +86,7 @@ export default function ServicesPage() {
                 className="form-field"
                 type="search"
                 maxLength={80}
-                placeholder="Try meals, sleep or someone to talk to"
+                placeholder="Try “I’m exhausted” or “laundry”"
                 value={query}
                 onChange={(e) =>
                   setCatalogue((previous) => ({
@@ -183,12 +173,11 @@ export default function ServicesPage() {
                 {service.description}
               </p>
               <p className="catalogue-source-preview">
-                <span>A place to start</span>
-                {
-                  existingSupport.find(
-                    (source) => source.serviceSlug === service.slug,
-                  )?.name
-                }
+                <span>Places to start</span>
+                {existingSupport
+                  .filter((source) => source.serviceSlug === service.slug)
+                  .map((source) => source.name)
+                  .join(" · ")}
               </p>
               <div className="catalogue-card-actions">
                 <AddToVillage slug={service.slug} compact />

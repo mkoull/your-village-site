@@ -3,12 +3,10 @@ name: Website checks
 on:
   push:
     paths-ignore:
-      - 'mobile/**'
       - 'docs/**'
       - '**.md'
   pull_request:
     paths-ignore:
-      - 'mobile/**'
       - 'docs/**'
       - '**.md'
 

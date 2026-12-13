@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
-import Button from "@/components/ui/Button";
+import PlannerLink from "@/components/village/PlannerLink";
 import VillageMark from "@/components/ui/VillageMark";
 import { services } from "@/content/services";
 
 export const metadata: Metadata = {
   title: "The Village mobile app",
   description:
-    "A calmer place to bring your support together. Meet the Village phone app in development, and start your village on the website today.",
+    "A free family planner for your browser. Choose support, make a plan for this week and ask someone you know for help.",
 };
 
 const features = [
@@ -22,7 +22,7 @@ const features = [
   ],
   [
     "Take one small step",
-    "Keep a simple plan. Edit it as life changes, record your progress and choose a gentle reminder when you need one.",
+    "Pick one thing for this week. Try a ready-to-edit message or tick off a step when you’re done.",
   ],
 ] as const;
 
@@ -34,32 +34,29 @@ export default function MobileAppPage() {
           <div className="mobile-intro-copy">
             <p className="mobile-release-label">
               <span aria-hidden="true" />
-              Phone app · In development
+              Family planner · Free to use
             </p>
             <h1>
-              A little support.
-              <br />
-              <em>Close at hand.</em>
+              A plan for <br />
+              <em>this week.</em>
             </h1>
             <p className="mobile-intro-lead">
-              The help you’re exploring. The people in your corner. One small
-              next step. A calmer place to bring it all together.
+              A dinner sorted, a friend to call, an hour to rest. Pick a step,
+              find a service or put a small request into words.
             </p>
             <p className="mobile-intro-status">
-              We’re preparing the first Village app for iPhone and Android. It
-              isn’t available to download yet. You can start finding and saving
-              support on the website today.
+              Open it on your phone or computer. Your plan stays in this tab.
+              You can copy in your website choices and keep planning separately.
             </p>
             <div className="mobile-intro-actions">
-              <Button href="/get-started">
-                Start my village <span aria-hidden="true">→</span>
-              </Button>
+              <PlannerLink />
               <Link href="#inside-the-app" className="mobile-text-link">
                 See what’s inside
               </Link>
             </div>
             <p className="mobile-intro-note">
-              Free to explore. No account needed.
+              No sign-up or installation. App Store and Google Play releases are
+              still in development.
             </p>
           </div>
           <figure className="mobile-product-figure">
@@ -112,9 +109,7 @@ export default function MobileAppPage() {
                 <span>My plan</span>
               </div>
             </div>
-            <figcaption>
-              Example app view · the experience is still being refined
-            </figcaption>
+            <figcaption>Example of a village with three choices</figcaption>
           </figure>
         </div>
         <section
@@ -145,9 +140,9 @@ export default function MobileAppPage() {
             <p className="mobile-product-eyebrow">A SPACE OF YOUR OWN</p>
             <h2 id="mobile-privacy-heading">Your village stays with you.</h2>
             <p>
-              The first phone version keeps your plan on your device. No
-              account, automatic sharing or cloud sync. You choose what to
-              share, and can clear your village at any time.
+              Closing this browser tab can clear your plan. Copy any messages
+              you want to keep. You can remove the whole plan at any time in
+              Settings.
             </p>
             <p className="mobile-intro-note">
               Your website and phone villages are separate. Services handle

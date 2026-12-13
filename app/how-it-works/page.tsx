@@ -17,15 +17,15 @@ const content = {
     ],
     [
       "02 · Explore services and make contact",
-      "My village brings together service links for your choices. Open a service’s website in a new tab to check what it offers, availability and costs, and make contact directly. Saving a category does not send an enquiry or create a booking.",
+      "My village brings together service links for your choices. Open a service’s website in a new tab to check what it offers, availability and costs, and make contact directly. Prefer to ask someone you know? Open the message draft, make it your own and copy it into your chat. Saving never sends an enquiry or makes a booking.",
     ],
     [
       "03 · Keep track at your pace",
       "Use My progress to record whether you’re still exploring, have made contact, or have support in place. These are your own updates. Choose Remember my village on this device to come back after closing the tab. You can also share, copy, download or print a version to keep. Without that option, choices stay in the current browser tab only.",
     ],
     [
-      "What's coming next",
-      "We’re building towards a fuller local directory. For now, Village connects you to independent services and helps you organise your next steps. Booking and payment take place with the service you choose, where offered, rather than on this website.",
+      "04 · Make a plan for this week",
+      "In My village, choose Copy choices to my plan. The planner adds your choices to any you already have there. Pick a small step and tick it off when it’s done. The plan stays separate from your shortlist in this tab. Closing the tab can clear it.",
     ],
   ],
 };
@@ -38,7 +38,7 @@ export default function Page() {
         { label: "Choose my support", href: "/get-started" },
         { label: "Explore services", href: "/services" },
         { label: "Open my village", href: "/my-village" },
-        { label: "The idea behind Village", href: "/about" },
+        { label: "Try the planner", href: "/mobile-app" },
       ]}
     />
   );

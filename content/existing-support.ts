@@ -1,4 +1,3 @@
-// Public links and service descriptions rechecked against these official pages on 8 October 2026.
 // These are independent starting points, not Village partners or verified listings.
 export const existingSupport = [
   {
@@ -94,5 +93,98 @@ export const existingSupport = [
     action: "Explore home organisation help",
     nextStep:
       "Choose one or two tasks you would like help with, then ask about availability and costs.",
+  },
+  {
+    name: "Ask Izzy",
+    category: "Find food relief close to home",
+    description:
+      "Search for nearby food help when the grocery budget is tight.",
+    href: "https://askizzy.org.au/food",
+    source: "https://askizzy.org.au/food",
+    serviceSlug: "food",
+    action: "Find food relief close to home",
+    nextStep: "Enter a suburb and check opening times and any requirements.",
+  },
+  {
+    name: "StartingBlocks.gov.au",
+    category: "Compare local child care",
+    description: "Search for education and care near home or work.",
+    href: "https://www.startingblocks.gov.au/find-child-care",
+    source: "https://www.startingblocks.gov.au/find-child-care",
+    serviceSlug: "postpartum-carers",
+    action: "Compare local child care",
+    nextStep:
+      "Compare services in your area and ask about places for the days you need.",
+  },
+  {
+    name: "Victorian Maternal and Child Health",
+    category: "Find local child health support",
+    description:
+      "Learn about Victoria’s maternal and child health service and how to reach a nurse.",
+    href: "https://www.betterhealth.vic.gov.au/health/healthyliving/maternal-and-child-health-services",
+    source:
+      "https://www.betterhealth.vic.gov.au/health/healthyliving/maternal-and-child-health-services",
+    serviceSlug: "lactation",
+    action: "Find local child health support",
+    nextStep:
+      "Look up how to contact your local team and ask about feeding support.",
+  },
+  {
+    name: "Beyond Blue",
+    category: "Find someone to talk to",
+    description: "Mental health support at any stage of family life.",
+    href: "https://www.beyondblue.org.au/get-support",
+    source: "https://www.beyondblue.org.au/get-support",
+    serviceSlug: "counselling",
+    action: "Find someone to talk to",
+    nextStep:
+      "Look through the different ways to connect and choose what feels comfortable.",
+  },
+  {
+    name: "Neighbourhood Houses Victoria",
+    category: "Find a neighbourhood house",
+    description: "Local groups, activities and company beyond playgroup.",
+    href: "https://www.nhvic.org.au/",
+    source: "https://www.nhvic.org.au/",
+    serviceSlug: "community",
+    action: "Find a neighbourhood house",
+    nextStep:
+      "Choose Find a House and check the timetable of a centre close to you.",
+  },
+  {
+    name: "Raising Children Network",
+    category: "Read about baby sleep",
+    description:
+      "Information about sleep and settling to read in your own time.",
+    href: "https://raisingchildren.net.au/babies/sleep",
+    source: "https://raisingchildren.net.au/babies/sleep",
+    serviceSlug: "sleep",
+    action: "Read about baby sleep",
+    nextStep:
+      "Pick a topic for your baby’s stage and note any questions for your nurse.",
+  },
+  {
+    name: "The Laundry Lady",
+    category: "Check laundry pick-up",
+    description: "A wash, dry and fold service with collection and return.",
+    href: "https://thelaundrylady.com.au/wash-and-fold-laundry-service-melbourne/",
+    source:
+      "https://thelaundrylady.com.au/wash-and-fold-laundry-service-melbourne/",
+    serviceSlug: "cleaning",
+    action: "Check laundry pick-up",
+    nextStep:
+      "Check your suburb and minimum order before organising a collection.",
+  },
+  {
+    name: "Services Australia",
+    category: "Explore online estimators",
+    description: "Tools to help you plan for family costs and payments.",
+    href: "https://www.servicesaustralia.gov.au/online-estimators?context=64107",
+    source:
+      "https://www.servicesaustralia.gov.au/online-estimators?context=64107",
+    serviceSlug: "life-admin",
+    action: "Explore online estimators",
+    nextStep:
+      "Choose an estimator for your household and check what information you’ll need.",
   },
 ];

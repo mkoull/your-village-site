@@ -11,7 +11,7 @@ export default function Footer() {
           {/* Brand */}
           <div className="md:col-span-1">
             <div className="flex items-center gap-2.5 mb-4">
-              <VillageBrand inverse />
+              <VillageBrand inverse variant="header" />
             </div>
             <p className="text-sm text-text-inverse/60 leading-relaxed max-w-xs">
               Support for you and your family.
@@ -48,7 +48,7 @@ export default function Footer() {
               {[
                 { label: "About", href: "/about" },
                 { label: "How it works", href: "/how-it-works" },
-                { label: "The mobile app", href: "/mobile-app" },
+                { label: "Family planner & app", href: "/mobile-app" },
                 { label: "Costs", href: "/pricing" },
                 { label: "All services", href: "/services" },
                 { label: "Trust & safety", href: "/safety" },

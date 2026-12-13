@@ -14,8 +14,8 @@ export default function ServicesPreview() {
             </h2>
           </div>
           <p className="text-sm text-text-muted max-w-xs">
-            Open a category to see what it offers and a real service you can
-            contact.
+            Choose a category for two places to start and a message you can use
+            to ask a friend.
           </p>
         </div>
         <div className="support-doorways">

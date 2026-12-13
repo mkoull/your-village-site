@@ -15,6 +15,7 @@ export type VillageDraft = {
 };
 export const VILLAGE_STORAGE_KEY = "village-draft-v1";
 export const VILLAGE_DEVICE_STORAGE_KEY = "village-remembered-v1";
+export const PLANNER_IMPORT = "village-planner-import-v1";
 export const timingOptions = [
   { value: "asap", label: "As soon as possible" },
   { value: "soon", label: "In the next few weeks" },

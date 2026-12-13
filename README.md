@@ -4,9 +4,13 @@ Village helps families find and connect with the good services, specialists and 
 
 The current website is a service-discovery and enquiry foundation. It does not yet contain provider accounts, live availability, bookings or payments.
 
+## Family planner
+
+The public /planner route serves the Expo web export in the same tab. The link from My village copies only category and progress choices. Browser plans use their own session key, with preset roles and steps, and never store a message. Closing the tab can lose the plan. Phone builds use the native store and do not sync. Run `npm run build:planner` before local website development and again after editing the planner. The production build installs mobile dependencies when needed and exports the planner before Next.js. See [the mobile runbook](mobile/README.md).
+
 ## Development
 
-Use Node 22.18+ (tested with Node 24).
+Use Node 24 for the Next.js and Expo builds.
 
 ```sh
 npm ci
@@ -21,7 +25,7 @@ Next.js 15, React 19, Tailwind CSS 4 and TypeScript. All content pages are prere
 ## Project structure
 
 - `content/services.ts`: authoritative service catalogue; the village map, interactive service guide, navigation and saved village derive from it.
-- `content/existing-support.ts`: eight independent services linked from discovery pages and the personal plan, with official source URLs. These are public starting points, not claimed partners or vetted provider profiles. Recheck the source pages before changing service descriptions.
+- `content/existing-support.ts`: sixteen independent services and resources linked from discovery pages and the personal plan, with official source URLs. These are public starting points, not claimed partners or vetted provider profiles. Recheck the source pages before changing service descriptions.
 - `components/ui/VillageMark.tsx`: shared brand mark for navigation and homepage.
 - `app/village.css`: shared support tones and original service-guide styles.
 - `app/village-experience.css`: builder, saved-village controls, catalogue and information-page styles, including mobile and print layouts.
