@@ -49,7 +49,7 @@ export default function Home() {
           What would help{" "}
           <Text style={{ fontFamily: f.italic, color: c.forest }}>today?</Text>
         </Text>
-        <Text style={s.body}>Tap to save a light. Tap again to remove it.</Text>
+        <Text style={s.body}>Tap to save. Tap again to remove.</Text>
       </View>
       <VillageScene />
       {!!state.tasks.length && <NextStepCard />}
