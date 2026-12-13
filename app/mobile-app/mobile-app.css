@@ -289,3 +289,11 @@
     scroll-behavior: auto;
   }
 }
+
+@media (max-width: 480px) {
+ .mobile-intro-hero, .mobile-privacy-card, .mobile-feature-grid {grid-template-columns:minmax(0,1fr)}
+ .mobile-product-figure {padding:16px}
+ .mobile-product-frame {padding-inline:12px}
+ .mobile-product-support {gap:4px}
+ .mobile-intro {padding-top:100px}
+}

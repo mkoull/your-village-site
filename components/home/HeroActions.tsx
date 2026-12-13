@@ -21,7 +21,7 @@ export default function HeroActions() {
       </div>
       <p className="hero-action-note">
         {saved
-          ? `${draft.needs.length} ${draft.needs.length === 1 ? "kind" : "kinds"} of support saved. Pick up where you left off.`
+          ? `${draft.needs.length} saved in My village.`
           : "Free to use. No sign-up."}{" "}
         <Link href="/mobile-app" className="underline underline-offset-4">
           Try the planner

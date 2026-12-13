@@ -19,7 +19,7 @@ export function VillageScene() {
   const recent = serviceFor(state.village.needs.at(-1) ?? "");
   const [width, setWidth] = useState(300);
   const { fontScale } = useWindowDimensions();
-  const list = fontScale > 1.2 || width < 255;
+  const list = fontScale > 1.2 || width < 244;
   const centre = width / 2,
     radius = width * 0.36;
   return (
@@ -32,7 +32,7 @@ export function VillageScene() {
       <Text style={styles.eyebrow}>YOUR CIRCLE OF SUPPORT</Text>
       <View
         onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
-        style={[styles.map, list && styles.list]}
+        style={[styles.map, list ? styles.list : styles.circle]}
       >
         {!list && (
           <>
@@ -154,6 +154,7 @@ const styles = StyleSheet.create({
     paddingTop: 24,
     paddingBottom: 22,
     paddingHorizontal: 4,
+    marginHorizontal: -6,
     overflow: "hidden",
   },
   eyebrow: {
@@ -166,12 +167,11 @@ const styles = StyleSheet.create({
   map: {
     width: "100%",
     maxWidth: 342,
-    aspectRatio: 1,
     alignSelf: "center",
     marginVertical: 12,
   },
+  circle: { aspectRatio: 1 },
   list: {
-    aspectRatio: undefined,
     flexDirection: "row",
     justifyContent: "center",
     flexWrap: "wrap",
