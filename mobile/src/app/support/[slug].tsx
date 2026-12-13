@@ -1,7 +1,8 @@
+import { AskSomeone } from "../../ui/AskSomeone";
 import React from "react";
 import { Text, View, Pressable } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
-import { serviceFor, providerFor } from "../../domain/catalog";
+import { serviceFor, providersFor } from "../../domain/catalog";
 import { supportProgressOptions } from "../../domain/model";
 import { useVillage } from "../../state/VillageContext";
 import { Screen, Button, Chip, openWebsite } from "../../ui/Elements";
@@ -10,11 +11,11 @@ import { c, s } from "../../ui/theme";
 export default function SupportDetail() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
   const service = serviceFor(slug),
-    provider = providerFor(slug);
+    providers = providersFor(slug);
   const { state, select, progress, tell } = useVillage();
   const back = () =>
     router.canGoBack() ? router.back() : router.replace("/explore");
-  if (!service || !provider)
+  if (!service || !providers.length)
     return (
       <Screen title="Let’s find your support.">
         <Text style={s.body}>That category is not available.</Text>
@@ -55,33 +56,37 @@ export default function SupportDetail() {
         {service.title}
       </Text>
       <Text style={[s.h3, { color: c.forest }]}>{service.tagline}</Text>
-      <Text style={s.body}>{service.description}</Text>
       <Button
         title={selected ? "Saved to your village" : "Add to my village"}
         icon={selected ? "check" : "plus"}
         disabled={selected}
         onPress={() => select(slug, true)}
       />
-      <View style={[s.card, { backgroundColor: "#F0EEE1" }]}>
-        <Text style={s.eyebrow}>AN INDEPENDENT PLACE TO START</Text>
-        <Text style={s.h2}>{provider.name}</Text>
-        <Text style={s.body}>{provider.description}</Text>
-        <Button
-          title="Visit service website"
-          icon="external"
-          onPress={() => {
-            void openWebsite(provider.href, tell);
-          }}
-        />
-        <Text style={s.small}>
-          Opens their website. Check coverage, availability, suitability and
-          costs directly.
-        </Text>
-      </View>
+      <AskSomeone slug={slug} key={slug} />
       <Text role="heading" aria-level={2} style={s.h2}>
-        A small next step
+        Explore services
       </Text>
-      <Text style={[s.body, { marginTop: -12 }]}>{provider.nextStep}</Text>
+      {providers.map((provider) => (
+        <View
+          key={provider.href}
+          style={[s.card, { backgroundColor: "#F0EEE1" }]}
+        >
+          <Text style={s.h3}>{provider.name}</Text>
+          <Text style={s.body}>{provider.description}</Text>
+          <Button
+            title={provider.action}
+            icon="external"
+            onPress={() => {
+              void openWebsite(provider.href, tell);
+            }}
+          />
+          <Text style={s.small}>{provider.nextStep}</Text>
+        </View>
+      ))}
+      <Text style={s.small}>
+        Independent services open on their own sites. Check availability, costs
+        and suitability directly.
+      </Text>
       <Button
         title="Add a step to my plan"
         secondary

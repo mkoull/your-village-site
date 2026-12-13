@@ -1,8 +1,8 @@
 import React, { useState } from "react";
-import { Text, TextInput, View } from "react-native";
+import { Platform, Text, TextInput, View } from "react-native";
 import { router } from "expo-router";
 import { useVillage, taskDate } from "../state/VillageContext";
-import { services } from "../domain/catalog";
+import { services, ideas } from "../domain/catalog";
 import type { Task } from "../domain/model";
 import { Button, Chip, Screen } from "./Elements";
 import { c, s } from "./theme";
@@ -17,7 +17,10 @@ export function StepEditor({
   initialTitle?: string;
 }) {
   const [category, setCategory] = useState(task?.category ?? initialCategory);
-  const [title, setTitle] = useState(task?.title ?? initialTitle);
+  const web = Platform.OS === "web";
+  const [title, setTitle] = useState(
+    task?.title ?? (initialTitle || (web ? ideas[category].steps[0] : "")),
+  );
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const { state, task: addTask, changeTask, busy } = useVillage();
@@ -37,16 +40,28 @@ export function StepEditor({
       }
     >
       <Text style={s.label}>What would you like to do?</Text>
-      <TextInput
-        accessibilityLabel="Next step"
-        value={title}
-        onChangeText={setTitle}
-        maxLength={96}
-        placeholder="Ask about meal delivery"
-        placeholderTextColor={c.muted}
-        style={s.input}
-        returnKeyType="done"
-      />
+      <View style={{ gap: 8 }}>
+        {ideas[category].steps.map((option) => (
+          <Chip
+            key={option}
+            title={option}
+            selected={title === option}
+            onPress={() => setTitle(option)}
+          />
+        ))}
+      </View>
+      {!web && (
+        <TextInput
+          accessibilityLabel="Next step"
+          value={title}
+          onChangeText={setTitle}
+          maxLength={96}
+          placeholder="Ask about meal delivery"
+          placeholderTextColor={c.muted}
+          style={s.input}
+          returnKeyType="done"
+        />
+      )}
       <Text style={s.label}>Related support</Text>
       <View style={s.wrap}>
         {services.map((service) => (
@@ -54,7 +69,12 @@ export function StepEditor({
             key={service.slug}
             title={service.shortTitle}
             selected={category === service.slug}
-            onPress={() => setCategory(service.slug)}
+            onPress={() => {
+              if (service.slug === category) return;
+              if (web || !title.trim() || ideas[category].steps.includes(title))
+                setTitle(ideas[service.slug].steps[0]);
+              setCategory(service.slug);
+            }}
           />
         ))}
       </View>
@@ -66,8 +86,9 @@ export function StepEditor({
         </View>
       )}
       <Text style={s.small}>
-        Use a short, practical label. Leave contact details and health
-        information out of your plan.
+        {web
+          ? "Choose a suggested step. It stays in this browser tab."
+          : "Pick a suggestion or write your own. Leave contact and health details out."}
       </Text>
       {(full || error) && (
         <Text
@@ -92,7 +113,11 @@ export function StepEditor({
             setSaving(false);
             if (ok) {
               if (task) back();
-              else router.replace("/plan");
+              else
+                router.replace({
+                  pathname: "/plan",
+                  params: { focus: "next" },
+                });
             } else setError("This step couldn’t be updated. Please try again.");
           });
         }}

@@ -8,3 +8,7 @@ export const serviceFor = (slug: string) =>
   services.find((service) => service.slug === slug);
 export const providerFor = (slug: string) =>
   providers.find((provider) => provider.serviceSlug === slug);
+
+export { ideas, supportRoles } from "../../../content/practical-help";
+export const providersFor = (slug: string) =>
+  providers.filter((p) => p.serviceSlug === slug);

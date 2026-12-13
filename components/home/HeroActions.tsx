@@ -16,13 +16,16 @@ export default function HeroActions() {
           <span aria-hidden="true">→</span>
         </Button>
         <Link href="/services" className="hero-browse-link">
-          {saved ? "Find more support" : "Browse support first"}
+          {saved ? "Find more support" : "Browse services"}
         </Link>
       </div>
       <p className="hero-action-note">
         {saved
           ? `${draft.needs.length} ${draft.needs.length === 1 ? "kind" : "kinds"} of support saved. Pick up where you left off.`
-          : "Free to explore. No account needed. Start with one thing."}
+          : "Free to use. No sign-up."}{" "}
+        <Link href="/mobile-app" className="underline underline-offset-4">
+          Try the planner
+        </Link>
       </p>
     </div>
   );

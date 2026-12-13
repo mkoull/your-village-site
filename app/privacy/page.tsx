@@ -33,7 +33,7 @@ const content = {
     ],
     [
       "The mobile app",
-      "The first iPhone and Android app is being prepared as a separate, device-only experience. It keeps selected support, progress, short existing-support labels and next steps on the phone, with optional local reminders. It has no account or cloud sync. The app privacy page explains storage, sharing and deletion for that version. Your browser village and phone village do not sync.",
+      "The browser planner uses separate tab storage for selected categories, progress, suggested steps and support roles. Copying website choices adds categories and progress to that plan once. Edited messages stay in memory until closed or the page is reloaded. Copying or sharing sends the text you choose to your clipboard or chosen app. The first iPhone and Android app is being prepared as a separate, device-only experience. It keeps selected support, progress, short existing-support labels and next steps on the phone, with optional local reminders. It has no account or cloud sync. The app privacy page explains storage, sharing and deletion for that version. Your browser village and phone village do not sync.",
     ],
   ],
 };

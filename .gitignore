@@ -23,3 +23,5 @@ dist/
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/public/planner/

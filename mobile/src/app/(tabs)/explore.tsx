@@ -1,7 +1,8 @@
+import { matchesSupport } from "../../../../content/practical-help";
 import React, { useState } from "react";
 import { Text, TextInput, View, Pressable } from "react-native";
 import { router } from "expo-router";
-import { services, providerFor } from "../../domain/catalog";
+import { services, providers } from "../../domain/catalog";
 import { useVillage } from "../../state/VillageContext";
 import { Button, Chip, Screen } from "../../ui/Elements";
 import { Icon } from "../../ui/Icon";
@@ -13,21 +14,19 @@ export default function Explore() {
   const found = services.filter(
     (service) =>
       (filter === "all" || service.category === filter) &&
-      `${service.title} ${service.need} ${providerFor(service.slug)?.name}`
-        .toLowerCase()
-        .includes(query.trim().toLowerCase()),
+      matchesSupport(service, query, providers),
   );
   return (
     <Screen
       eyebrow="FIND YOUR KIND OF SUPPORT"
-      title={"What would\nhelp today?"}
-      subtitle="Good help is already out there. Let’s find a place to start."
+      title="Explore support"
+      subtitle="Search by what’s on your mind, or choose a category."
     >
       <View style={[s.row, s.input]}>
         <Icon name="search" />
         <TextInput
           accessibilityLabel="Search support"
-          placeholder="Meals, a nanny, someone to talk to…"
+          placeholder="Dinner, laundry, I’m lonely…"
           placeholderTextColor={c.muted}
           value={query}
           onChangeText={setQuery}
@@ -56,8 +55,7 @@ export default function Explore() {
         independent services
       </Text>
       {found.map((service) => {
-        const saved = state.village.needs.includes(service.slug),
-          provider = providerFor(service.slug);
+        const saved = state.village.needs.includes(service.slug);
         return (
           <View key={service.slug} style={s.card}>
             <Pressable
@@ -80,20 +78,23 @@ export default function Explore() {
               </View>
               <Text style={s.h2}>{service.title}</Text>
               <Text style={s.body}>{service.tagline}</Text>
-              <Text style={s.small}>A place to start · {provider?.name}</Text>
+              <Text style={s.small}>
+                {providers
+                  .filter((p) => p.serviceSlug === service.slug)
+                  .map((p) => p.name)
+                  .join(" · ")}
+              </Text>
             </Pressable>
             <Button
-              title={saved ? "Saved · view my village" : "Add to my village"}
+              title={saved ? "Saved · remove" : "Add to my village"}
               icon={saved ? "check" : "plus"}
               secondary={!saved}
               label={
                 saved
-                  ? `View ${service.title} in my village`
+                  ? `Remove ${service.title} from my village`
                   : `Save ${service.title}`
               }
-              onPress={() =>
-                saved ? router.push("/") : select(service.slug, true)
-              }
+              onPress={() => select(service.slug, !saved)}
             />
           </View>
         );

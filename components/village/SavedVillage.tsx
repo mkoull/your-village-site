@@ -5,10 +5,11 @@ import Container from "@/components/ui/Container";
 import Button from "@/components/ui/Button";
 import ArrowUpRight from "@/components/ui/ArrowUpRight";
 import { services } from "@/content/services";
-import { existingSupport } from "@/content/existing-support";
+import { ideas } from "@/content/practical-help";
 import VillageMark from "@/components/ui/VillageMark";
 import { useVillage } from "./VillageProvider";
 import VillageScene from "./VillageScene";
+import PlannerLink from "./PlannerLink";
 import ServiceSources from "./ServiceSources";
 import VillageExports from "./VillageExports";
 import VillageEnquiry from "./VillageEnquiry";
@@ -59,9 +60,7 @@ export default function SavedVillage() {
   const nextSupport = selected.find(
     (service) => (draft.progress[service.slug] || "exploring") === "exploring",
   );
-  const nextSource = existingSupport.find(
-    (source) => source.serviceSlug === nextSupport?.slug,
-  );
+
   const displayed = undo?.slug
     ? undo.draft.needs.flatMap((slug) =>
         services.filter(
@@ -139,8 +138,8 @@ export default function SavedVillage() {
             </h1>
           </div>
           <p className="text-sm text-text-muted">
-            Your saved support, with service links and a place to keep track.
-            Take the next step at your own pace.
+            Explore services, get a message ready for a friend, or add one small
+            step to your plan.
           </p>
         </header>
         <AppEntry />
@@ -245,8 +244,8 @@ export default function SavedVillage() {
                         : "Keep your support close."}
                     </h2>
                     <p>
-                      {nextSource
-                        ? nextSource.nextStep
+                      {nextSupport
+                        ? `One idea for today — ${ideas[nextSupport.slug].steps[0].toLowerCase()}.`
                         : counts[1].count
                           ? "Made contact? Check back with the service when you’re ready, then update your progress when support is in place."
                           : "Your saved support is marked as in place. You can change your progress or add something else whenever you need."}
@@ -265,6 +264,18 @@ export default function SavedVillage() {
                       Explore more support <span aria-hidden="true">→</span>
                     </Link>
                   )}
+                </section>
+                <section className="planner-bridge">
+                  <div>
+                    <h2 className="font-heading text-2xl">
+                      Make a plan for this week
+                    </h2>
+                    <p>
+                      Copy your choices into the planner to pick small steps and
+                      tick them off. Your plan stays separate in this tab.
+                    </p>
+                  </div>
+                  <PlannerLink />
                 </section>
                 <div className="village-builder-layout">
                   <section

@@ -16,8 +16,17 @@ export default function Settings() {
   async function share() {
     setShareError("");
     try {
-      await Share.share({ title: "My village", message: text });
-    } catch {
+      if (Platform.OS === "web" && !navigator.share) {
+        await navigator.clipboard.writeText(text);
+        setShareError(
+          "Copied. Paste your summary into a message when you’re ready.",
+        );
+        return;
+      }
+      if (Platform.OS === "web") await navigator.share({ text });
+      else await Share.share({ title: "My village", message: text });
+    } catch (error) {
+      if ((error as Error).name === "AbortError") return;
       setShareError(
         "Sharing could not be opened. You can select the text below and copy it.",
       );
@@ -29,19 +38,21 @@ export default function Settings() {
         <Mark size={44} />
         <Text role="heading" aria-level={2} style={s.h2}>
           {Platform.OS === "web"
-            ? "You’re in the browser preview."
+            ? "A plan for this tab."
             : "A village, just for this device."}
         </Text>
         <Text style={s.body}>
           {Platform.OS === "web"
-            ? "Try the app’s screens and flow here. Entries stay in memory and clear when this page reloads. Phone reminders and secure device saving require the installed app."
+            ? "Your choices, support roles and suggested steps stay in this tab, even on refresh. Closing it can clear them. Your website shortlist is separate."
             : "Your choices, support labels and next steps are saved securely on this device. There’s no account, cloud sync or automatic sharing in this version."}
         </Text>
-        <Text style={s.small}>
-          Keep a copy of anything important. Changing phones won’t bring this
-          village with you. On iPhone, secure storage may survive uninstalling;
-          use Clear my village to remove it.
-        </Text>
+        {Platform.OS !== "web" && (
+          <Text style={s.small}>
+            Keep a copy of anything important. Changing phones won’t bring this
+            village with you. On iPhone, secure storage may survive
+            uninstalling; use Clear my village to remove it.
+          </Text>
+        )}
       </View>
       <View style={s.column}>
         <Text role="heading" aria-level={2} style={s.h2}>
@@ -100,11 +111,13 @@ export default function Settings() {
         and privacy settings. Sharing sends only the text you approve to the app
         or person you choose.
       </Text>
-      <Text style={s.small}>
-        Reminders are scheduled on your phone. You can remove them in My plan or
-        control permissions in your phone settings. Clearing your village
-        cancels all its scheduled reminders.
-      </Text>
+      {Platform.OS !== "web" && (
+        <Text style={s.small}>
+          Reminders are scheduled on your phone. You can remove them in My plan
+          or control permissions in your phone settings. Clearing your village
+          cancels all its scheduled reminders.
+        </Text>
+      )}
       <Button
         title="App privacy"
         secondary
@@ -138,7 +151,7 @@ export default function Settings() {
         }}
       />
       <Text style={[s.small, { textAlign: "center" }]}>
-        Your Village · 0.1.0 · Family preview
+        Your Village · 0.1.0
       </Text>
       <Sheet
         open={sharing}
@@ -146,8 +159,7 @@ export default function Settings() {
         onClose={() => setSharing(false)}
       >
         <Text style={s.body}>
-          This is exactly what will be included. Choose the recipient in your
-          phone’s share sheet.
+          Only this summary is shared. Your labels and tasks stay private.
         </Text>
         <Text selectable style={[s.body, s.card, { color: c.ink }]}>
           {text}
@@ -155,13 +167,20 @@ export default function Settings() {
         {!!shareError && (
           <Text
             accessibilityLiveRegion="polite"
-            style={[s.body, { color: c.danger }]}
+            style={[
+              s.body,
+              { color: shareError.startsWith("Copied") ? c.forest : c.danger },
+            ]}
           >
             {shareError}
           </Text>
         )}
         <Button
-          title="Open sharing options"
+          title={
+            Platform.OS === "web" && !navigator.share
+              ? "Copy summary"
+              : "Open sharing options"
+          }
           icon="share"
           onPress={() => {
             void share();
@@ -176,8 +195,9 @@ export default function Settings() {
         }}
       >
         <Text style={s.body}>
-          This removes your saved support, personal labels and all next steps
-          from this device, and cancels reminders. It can’t be undone.
+          {Platform.OS === "web"
+            ? "This clears the plan in this tab. It leaves your website shortlist alone. It can’t be undone."
+            : "This removes saved support, labels and steps on this device and cancels reminders. It can’t be undone."}
         </Text>
         {!!clearError && (
           <Text

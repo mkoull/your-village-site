@@ -1,6 +1,6 @@
 # Your Village mobile
 
-First native family app, built with Expo SDK 57, React Native and Expo Router. Version 0.1.0 is an implementation and local preview, **not a signed phone build or an App Store release**.
+First native family app, built with Expo SDK 57, React Native and Expo Router. Version 0.1.0 is available as a browser planner, **not a signed phone build or an App Store release**.
 
 ## What works
 
@@ -11,7 +11,7 @@ First native family app, built with Expo SDK 57, React Native and Expo Router. V
 - Native entries use Expo SecureStore, with small Unicode-safe chunks, serialised writes and two complete generations. Failed saves are visible and retryable. Unreadable storage is not silently overwritten.
 - Share text includes selected categories and progress only. Personal labels and task titles are excluded. Notifications use generic lock-screen text.
 
-The installed app is a **guest, device-only** product. There are no accounts, cloud sync, bookings, payments, provider messages or clinical records. It does not connect to the website's fictional provider preview or its SQLite API. The public website remains a separate deployment. The browser preview uses memory only and resets on reload; it cannot prove secure native saving or notification delivery.
+The installed app is a **guest, device-only** product. There are no accounts, cloud sync, bookings, payments, provider messages or clinical records. It does not connect to the website's fictional provider preview or its SQLite API. The website builds a web export at /planner. Browser tab storage keeps only category and progress choices, role and step IDs, random entry IDs and completion state. Message text is transient. Explicit import adds website selections once and preserves any existing planner progress. The browser version has no local notifications or native secure storage.
 
 ## Run and check
 
@@ -56,7 +56,7 @@ On iOS, Keychain entries may survive uninstalling. **Clear my village** removes 
 
 ## Dependency audit
 
-Audit on 8 October 2026: **18 high findings propagated from two upstream toolchain packages**, with no moderate or critical findings. The reported roots are [`braces` <=3.0.3](https://github.com/advisories/GHSA-vfj7-8cjw-p6xm) and [`node-forge` <=1.4.0](https://github.com/advisories/GHSA-86w9-cpqp-85rv). They arrive through Metro/development/build tooling. No compatible upstream patch was available in the resolved SDK toolchain during this build. Do not expose Metro publicly, feed untrusted build inputs into the toolchain, or represent this as a clean security audit. Recheck before distributing a signed release.
+The December 2026 audit refreshed SDK 57 patch dependencies. Two narrow overrides use minimatch 11 for Expo fingerprinting and css-what 8 for the SVG selector parser. Recheck the dependency tree, fingerprint generation, icon rendering and all exports on any upgrade. Do not expose Metro publicly.
 
 The lockfile overrides patched `query-string` and `xcode`'s `uuid` dependency. Expo Router expects query-string's older namespace export shape, so `src/platform/query-string.ts` and Metro's resolver preserve that API while using the patched parser. A regression test covers it and the detail-to-plan query navigation was browser tested. Remove the adapter only after testing an upstream compatible Router release. No `npm audit fix --force` SDK downgrade was applied.
 

@@ -10,9 +10,9 @@ export const metadata: Metadata = {
 export default function AppPrivacyPage() {
   return (
     <InfoPage
-      eyebrow="Mobile app privacy · Updated 8 October 2026"
+      eyebrow="Mobile app privacy · Updated 13 December 2026"
       headline="Your village. Your information."
-      intro="This explains the first, device-only Village phone app being prepared for iPhone and Android. It is separate from the website and has no user account or cloud sync."
+      intro="This covers the browser planner and the phone app in development. It is separate from the website and has no user account or cloud sync."
       sections={[
         [
           "What stays on your phone",
@@ -36,7 +36,7 @@ export default function AppPrivacyPage() {
         ],
         [
           "Changing phones and browser previews",
-          "There is no cloud backup, transfer or account recovery in this version. Keep a separate copy of anything important. Website choices do not automatically appear in the app. The browser preview of the phone app holds entries only while the page is open and clears them on reload; it does not provide phone reminders or secure phone storage.",
+          "There is no cloud backup, transfer or account recovery in this version. Keep a separate copy of anything important. The browser planner stores categories, progress, predefined support roles and step choices in tab storage. It can import a copy of your website categories and progress when you choose. They don’t sync. Closing the tab may remove the plan. Clear my village in Settings removes the planner copy only. Browser plans have no phone reminders. Edited requests stay in memory until closed. Only their text goes to the clipboard or sharing app you choose.",
         ],
         [
           "Questions and changes",

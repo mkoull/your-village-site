@@ -12,23 +12,23 @@ export default function AppSupportPage() {
     <InfoPage
       eyebrow="Mobile app help"
       headline="A little help, right here."
-      intro="The first phone app is in development. These answers explain its current experience, including what is different in a browser preview."
+      intro="The first phone app is in development. These answers explain its current experience, including what is different in a browser planner."
       sections={[
         [
           "Getting the app",
-          "Village is not yet available in the App Store or Google Play. For now, use the website to explore services and build a village in your browser. We will link to the official download pages here once the phone app is available. A browser preview is not an installed phone app.",
+          "Village is not yet available in the App Store or Google Play. Choose Open the planner on the app page to use it in your phone or computer browser today.",
         ],
         [
           "Finding and saving support",
-          "Explore lets you browse or search the kinds of help available. Add to my village saves your choice where you are. In My village, tap a circle or saved card to read more. Visit service website opens the independent service so you can check coverage, suitability, prices and availability directly. Saving never sends an enquiry or books anything.",
+          "Explore lets you browse or search the kinds of help available. Add to my village saves your choice where you are. In My village, tap a light to save or remove support. Open a saved card to read more. Each service link opens the independent service so you can check coverage, suitability, prices and availability directly. Saving never sends an enquiry or books anything.",
         ],
         [
           "Next steps and reminders",
-          "Add a small next step from a service or My plan, then return to it at your own pace. Remind me asks your phone to schedule a nudge. If reminders are disabled, check Village’s notification permission and your phone’s Focus or Do Not Disturb settings. The browser preview cannot send phone reminders. Completing or removing a step cancels its reminder; Undo restores a removed step without a reminder, so choose a new time if needed.",
+          "Add a small next step from a service or My plan, then return to it at your own pace. Remind me asks your phone to schedule a nudge. If reminders are disabled, check Village’s notification permission and your phone’s Focus or Do Not Disturb settings. The browser planner cannot send phone reminders. Completing or removing a step cancels its reminder; Undo restores a removed step without a reminder, so choose a new time if needed.",
         ],
         [
           "Where your village is saved",
-          "The installed phone app saves on that device. It does not sync with this website or another phone. The browser preview resets when you reload. If a save fails, keep the app open and use Retry; unsaved changes may disappear when you close it. If a saved copy cannot open, unlock the phone and try again before choosing Start fresh, which removes that copy.",
+          "The installed phone app saves on that device. It does not sync with this website or another phone. The browser planner keeps preset choices and steps in this tab through a refresh. Closing the tab may clear them. Copy choices adds your website selections once and preserves existing planner progress. If a save fails, keep the app open and use Retry; unsaved changes may disappear when you close it. If a saved copy cannot open, unlock the phone and try again before choosing Start fresh, which removes that copy.",
         ],
         [
           "Sharing and clearing",

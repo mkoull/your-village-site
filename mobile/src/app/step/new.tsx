@@ -1,6 +1,6 @@
 import React from "react";
 import { useLocalSearchParams } from "expo-router";
-import { slugs, providerFor } from "../../domain/catalog";
+import { slugs, ideas } from "../../domain/catalog";
 import { StepEditor } from "../../ui/StepEditor";
 
 export default function NewStep() {
@@ -11,9 +11,7 @@ export default function NewStep() {
   return (
     <StepEditor
       initialCategory={category}
-      initialTitle={
-        valid ? `Explore ${providerFor(category)?.name || "support"}` : ""
-      }
+      initialTitle={valid ? ideas[category].steps[0] : ""}
     />
   );
 }

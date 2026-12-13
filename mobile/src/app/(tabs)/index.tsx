@@ -2,7 +2,12 @@ import React, { useState } from "react";
 import { Text, View, Pressable, TextInput, Platform } from "react-native";
 import { router } from "expo-router";
 import { useVillage } from "../../state/VillageContext";
-import { services, serviceFor, providerFor } from "../../domain/catalog";
+import {
+  services,
+  serviceFor,
+  providersFor,
+  supportRoles,
+} from "../../domain/catalog";
 import { supportProgressOptions } from "../../domain/model";
 import { Brand, Button, Chip, Screen, Sheet } from "../../ui/Elements";
 import { VillageScene } from "../../ui/VillageScene";
@@ -10,7 +15,7 @@ import { NextStepCard } from "../../ui/NextStepCard";
 import { Icon } from "../../ui/Icon";
 import { c, f, s } from "../../ui/theme";
 export default function Home() {
-  const { state, person, changePerson, removePerson, welcome } = useVillage();
+  const { state, person, changePerson, removePerson } = useVillage();
   const [adding, setAdding] = useState(false),
     [label, setLabel] = useState(""),
     [category, setCategory] = useState("food"),
@@ -18,8 +23,6 @@ export default function Home() {
     [editing, setEditing] = useState<string | null>(null),
     [formError, setFormError] = useState("");
   const count = state.village.needs.length;
-  const hasVillage =
-    count > 0 || state.people.length > 0 || state.tasks.length > 0;
   const closeEditor = () => {
     if (!saving) setAdding(false);
   };
@@ -29,41 +32,27 @@ export default function Home() {
         <Brand />
         <View style={{ backgroundColor: c.sage, borderRadius: 20, padding: 9 }}>
           <Text style={[s.small, { color: c.forest }]}>
-            {count ? `${count} saved` : "Your space"}
+            {count
+              ? `${count} saved`
+              : Platform.OS === "web"
+                ? "This tab"
+                : "Your space"}
           </Text>
         </View>
       </View>
       <View style={{ gap: 8 }}>
-        <Text style={s.eyebrow}>YOUR SUPPORT, TOGETHER</Text>
-        <Text role="heading" aria-level={1} style={s.h1}>
-          {hasVillage
-            ? "A little more\nsupported."
-            : "You don’t have to\ndo it all."}
+        <Text
+          role="heading"
+          aria-level={1}
+          style={[s.h1, { fontSize: 35, lineHeight: 39 }]}
+        >
+          What would help{" "}
+          <Text style={{ fontFamily: f.italic, color: c.forest }}>today?</Text>
         </Text>
-        <Text style={s.body}>
-          {hasVillage
-            ? "Your village is taking shape. One small step at a time."
-            : "Find a little help. Bring your people together. Make room for you."}
-        </Text>
+        <Text style={s.body}>Tap to save a light. Tap again to remove it.</Text>
       </View>
-      {!hasVillage ? (
-        <View style={{ gap: 12 }}>
-          <Button
-            title="Find my first bit of support"
-            onPress={() => {
-              welcome();
-              router.push("/explore");
-            }}
-            icon="arrow"
-          />
-          <Text style={[s.small, { textAlign: "center" }]}>
-            No sign-up. Start with whatever feels useful.
-          </Text>
-        </View>
-      ) : (
-        <NextStepCard />
-      )}
       <VillageScene />
+      {!!state.tasks.length && <NextStepCard />}
       <View style={s.between}>
         <Text role="heading" aria-level={2} style={s.h2}>
           Saved support
@@ -78,8 +67,7 @@ export default function Home() {
       </View>
       {count === 0 ? (
         <Text style={[s.body, { marginTop: -12 }]}>
-          Your saved services will feel at home here. Explore a circle above, or
-          browse all support.
+          Pick as many lights as you like, or browse the full list first.
         </Text>
       ) : (
         state.village.needs.map((slug) => {
@@ -106,7 +94,11 @@ export default function Home() {
               </View>
               <View style={{ flex: 1, gap: 4 }}>
                 <Text style={s.h3}>{service.shortTitle}</Text>
-                <Text style={s.small}>{providerFor(slug)?.name}</Text>
+                <Text style={s.small}>
+                  {providersFor(slug)
+                    .map((p) => p.name)
+                    .join(" · ")}
+                </Text>
                 <Text
                   style={{
                     fontFamily: f.medium,
@@ -188,7 +180,7 @@ export default function Home() {
       )}
       <Text style={s.small}>
         {Platform.OS === "web"
-          ? "You’re exploring the browser preview. Your village resets on reload; the phone app saves on your device."
+          ? "Your plan stays in this browser tab only. Closing the tab can clear it."
           : "Your village is private to this device. No account or cloud sync is needed."}
       </Text>
       <Sheet
@@ -196,20 +188,35 @@ export default function Home() {
         title={editing ? "A little change of plan?" : "Who’s in your corner?"}
         onClose={closeEditor}
       >
-        <Text style={s.body}>
-          Use a simple label, like “A friend who cooks”. Keep phone numbers,
-          addresses and health details out of it.
-        </Text>
-        <Text style={s.label}>Support label</Text>
-        <TextInput
-          accessibilityLabel="Support label"
-          placeholder="A friend who cooks"
-          placeholderTextColor={c.muted}
-          style={s.input}
-          value={label}
-          maxLength={48}
-          onChangeText={setLabel}
-        />
+        {Platform.OS === "web" ? (
+          <View style={s.wrap}>
+            {supportRoles.map((role) => (
+              <Chip
+                key={role}
+                selected={label === role}
+                title={role}
+                onPress={() => setLabel(role)}
+              />
+            ))}
+          </View>
+        ) : (
+          <>
+            <Text style={s.body}>
+              Use a short label. Leave out phone numbers, addresses and health
+              details.
+            </Text>
+            <Text style={s.label}>Support label</Text>
+            <TextInput
+              accessibilityLabel="Support label"
+              placeholder="A friend who cooks"
+              placeholderTextColor={c.muted}
+              style={s.input}
+              value={label}
+              maxLength={48}
+              onChangeText={setLabel}
+            />
+          </>
+        )}
         <Text style={s.label}>What do they help with?</Text>
         <View style={s.wrap}>
           {services.map((service) => (

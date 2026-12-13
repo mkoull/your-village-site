@@ -11,6 +11,7 @@ export default function VillageDock() {
     !draft.needs.length ||
     pathname === "/" ||
     pathname === "/get-started" ||
+    pathname.startsWith("/mobile-app") ||
     pathname === "/my-village"
   )
     return null;

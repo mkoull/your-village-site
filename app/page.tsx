@@ -1,8 +1,6 @@
 import Hero from "@/components/home/Hero";
-import EmpathySection from "@/components/home/EmpathySection";
-import WhatHappensSection from "@/components/home/WhatHappensSection";
+import {AskSection} from "@/components/village/AskSomeone";
 import ServicesPreview from "@/components/home/ServicesPreview";
-import ExistingSupportSection from "@/components/home/ExistingSupportSection";
 import CoverageSection from "@/components/home/CoverageSection";
 import FaqSection from "@/components/home/FaqSection";
 import WaitlistCapture from "@/components/home/WaitlistCapture";
@@ -12,9 +10,7 @@ export default function HomePage() {
     <>
       <Hero />
       <ServicesPreview />
-      <WhatHappensSection />
-      <EmpathySection />
-      <ExistingSupportSection />
+      <AskSection />
       <CoverageSection />
       <FaqSection />
       <WaitlistCapture />

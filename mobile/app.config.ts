@@ -36,11 +36,14 @@ const config: ExpoConfig = {
     ["expo-secure-store", { configureAndroidBackup: true }],
     ["expo-notifications", { color: "#385247" }],
   ],
+  ...(process.env.VILLAGE_WEB_PLANNER === "1"
+    ? { experiments: { baseUrl: "/planner" } }
+    : {}),
   web: {
     bundler: "metro",
     output: "single",
     favicon: "./assets/village-icon.png",
-    name: "Your Village preview",
+    name: "Your Village | My plan",
   },
   extra: {
     ...(process.env.VILLAGE_EAS_PROJECT_ID

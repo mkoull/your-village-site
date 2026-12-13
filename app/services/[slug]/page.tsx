@@ -82,9 +82,9 @@ export default async function ServiceDetailPage({
         <div className="service-page-layout">
           <aside
             className="service-page-provider"
-            aria-label="Service you can explore"
+            aria-label="Options to explore"
           >
-            <h2 className="font-heading text-3xl mb-5">A place to start.</h2>
+            <h2 className="font-heading text-3xl mb-5">Where to start</h2>
             <ServiceSources slug={slug} />
           </aside>
           <div className="service-page-information">

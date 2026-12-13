@@ -128,7 +128,7 @@ export function Brand() {
     <View style={s.row}>
       <Mark />
       <Text style={{ fontFamily: f.heading, fontSize: 25, color: c.forest }}>
-        your village
+        <Text style={{ fontFamily: f.italic }}>your</Text> village
       </Text>
     </View>
   );
@@ -233,7 +233,9 @@ export async function openWebsite(
 ) {
   try {
     if (!url.startsWith("https://")) throw new Error();
-    await Linking.openURL(url);
+    if (Platform.OS === "web")
+      window.open(url, "_blank", "noopener,noreferrer");
+    else await Linking.openURL(url);
   } catch {
     tell(
       "The website could not be opened. Check your connection and try again.",

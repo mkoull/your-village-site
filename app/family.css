@@ -1,0 +1,314 @@
+.village-home-hero {
+  padding-top: clamp(108px, 14vh, 144px);
+  padding-bottom: 52px;
+}
+.family-heading {
+  font-size: clamp(2.7rem, 5.35vw, 4.75rem);
+  line-height: 1.07;
+  text-wrap: balance;
+}
+.village-home-hero .village-lights-home {
+  border-radius: 104px 104px 38px 38px;
+  max-width: 494px;
+  padding: 23px 20px 20px;
+  --village-orb-size: 52px;
+}
+.village-lights-home .village-light-map {
+  max-width: clamp(346px, 46vh, 394px);
+  margin: 10px auto;
+}
+.village-lights-home .village-lights-title {
+  font-size: 30px;
+}
+.village-lights-home .village-light-next {
+  border: 0;
+  margin: 0;
+  padding: 8px 0 0;
+}
+.village-lights-home .village-light-next > a {
+  border: 1px solid #ece9cb52;
+  border-radius: 30px;
+  margin: auto;
+  max-width: 320px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.village-lights-home .village-light-next > a[data-ready="true"] {
+  background: #ffe4a7;
+  color: #374732;
+}
+.village-lights-home .village-light-next-count {
+  background: #fff8;
+}
+.village-lights-home .village-light-label {
+  font-size: 12px;
+}
+.village-lights-home .village-light-label svg {
+  width: 14px;
+  height: 14px;
+}
+.village-lights-home .village-light-orb {
+  border-color: #f4ecd885;
+  background-color: #ffffff10;
+}
+.village-lights-home .is-lit .village-light-orb {
+  background-color: #ffd589;
+}
+.village-lights-home .village-lights-atmosphere {
+  background:
+    radial-gradient(circle at 50% 48%, #f6ce830d, transparent 64%),
+    radial-gradient(ellipse at 0 0, #88946366, transparent 60%),
+    linear-gradient(145deg, #405648, #253f37);
+}
+.family-invite {
+  padding: clamp(52px, 6vw, 88px) 0;
+  background: #eeeee4;
+  scroll-margin-top: 88px;
+}
+.family-invite-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  gap: clamp(30px, 7vw, 108px);
+  align-items: center;
+}
+.family-invite-grid em {
+  color: #566749;
+}
+.family-choice,
+.family-message label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #304c3e;
+}
+.family-choice select,
+.family-message textarea {
+  width: 100%;
+  display: block;
+  font:
+    400 16px/1.6 var(--font-body),
+    sans-serif;
+  color: #34483c;
+  background: #fffdf8;
+  border: 1px solid #cacdbd;
+  border-radius: 16px;
+  padding: 14px;
+  margin: 10px 0 14px;
+}
+.family-choice select {
+  max-width: 350px;
+}
+.family-message textarea {
+  resize: vertical;
+  min-height: 154px;
+}
+.family-message p,
+.planner-bridge p,
+.planner-entry p {
+  font-size: 13px;
+  color: #525c51;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+.family-invite .family-message {
+  background: #fffdf8;
+  padding: clamp(18px, 4vw, 40px);
+  border-radius: 28px;
+  box-shadow: 0 15px 38px #2838270b;
+}
+.family-button {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px 23px;
+  background: #405941;
+  color: white;
+  border-radius: 60px;
+  min-height: 48px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.family-button:hover {
+  background: #293f31;
+}
+.family-button:disabled,
+.family-link:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.family-link {
+  cursor: pointer;
+  font-size: 14px;
+  color: #405941;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  min-height: 44px;
+}
+.family-ask {
+  margin: 0 0 24px;
+  background: #f5efdf;
+  padding: 0 18px;
+  border-radius: 16px;
+}
+.family-ask summary {
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  color: #3f5644;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+}
+.family-ask summary::-webkit-details-marker {
+  display: none;
+}
+.family-ask summary::after {
+  content: "+";
+  font-size: 22px;
+  font-weight: 400;
+}
+.family-ask[open] summary::after {
+  content: "−";
+}
+.family-ask .family-message {
+  padding: 8px 0 18px;
+}
+.village-source-card + .village-source-card {
+  margin-top: 22px;
+  border-top: 1px solid #c6cdbd;
+  padding-top: 22px;
+}
+.planner-bridge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin: 24px auto 36px;
+  padding: 22px;
+  background: #e9ecdf;
+  border-radius: 22px;
+}
+.planner-bridge p {
+  max-width: 570px;
+  margin-top: 6px;
+}
+@media (max-width: 1023px) {
+  .family-heading {
+    font-size: clamp(2.3rem, 10.5vw, 4rem);
+  }
+  .village-home-hero {
+    padding-top: 110px;
+    padding-bottom: 28px;
+  }
+  .village-home-hero .village-lights-home {
+    border-radius: 72px 72px 28px 28px;
+    padding: 18px 10px 16px;
+    --village-orb-size: clamp(42px, 13vw, 52px);
+  }
+  .village-lights-home .village-lights-title {
+    font-size: 26px;
+  }
+  .village-lights-home .village-light-label {
+    font-size: 11px;
+    gap: 1px;
+  }
+  .village-lights-home .village-light-label svg {
+    width: 11px;
+    height: 11px;
+  }
+  .family-invite-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 420px) {
+  .village-home-hero .text-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.13em;
+  }
+  .village-lights-home .village-light-label {
+    font-size: 10px;
+  }
+  .village-lights-home .village-light-map {
+    margin-top: 14px;
+    margin-bottom: 14px;
+  }
+  .village-lights-home .village-interaction-hint {
+    font-size: 11px;
+  }
+}
+@media print {
+  .family-ask,
+  .planner-bridge {
+    display: none;
+  }
+}
+@media (min-width: 1024px) {
+  .village-home-hero {
+    padding-top: clamp(124px, 16vh, 152px);
+    padding-bottom: 40px;
+  }
+}
+.village-home-hero .hero-action-note {
+  color: #565c52;
+}
+.village-home-hero .hero-action-note a {
+  display: inline-block;
+  font-weight: 600;
+  margin-left: 4px;
+  color: #3e5845;
+}
+.village-home-hero .hero-reveal-3.text-base {
+  max-width: 420px;
+}
+@media (max-width: 480px) {
+  .village-home-hero .family-heading {
+    margin-bottom: 15px;
+  }
+  .village-home-hero .hero-reveal-3.text-base {
+    margin-bottom: 20px;
+  }
+  .village-home-hero .hero-primary-actions {
+    gap: 4px 16px;
+  }
+  .village-home-hero .hero-primary-actions > a:first-child {
+    padding-inline: 20px;
+  }
+  .family-message textarea {
+    field-sizing: content;
+    min-height: 166px;
+    max-height: 350px;
+  }
+  .village-plan-item .family-message textarea {
+    padding: 10px;
+  }
+  .village-plan-item .family-ask {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 359px) {
+  .village-home-hero .village-lights-title {
+    font-size: 23px;
+  }
+  .village-home-hero .village-interaction-hint {
+    font-size: 10px;
+  }
+  .village-home-hero .hero-primary-actions > a:first-child {
+    font-size: 13px;
+    padding-inline: 16px;
+  }
+  .village-home-hero .hero-browse-link {
+    font-size: 13px;
+  }
+}
+.service-page:has(.family-ask[open]) ~ .village-dock,
+body:has(.family-message textarea:focus) .village-dock {
+  display: none;
+}
+.site-footer .village-brand-header {
+  color: #f7eddb;
+}

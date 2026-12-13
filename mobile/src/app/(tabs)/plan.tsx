@@ -1,30 +1,43 @@
+import { AskSomeone } from "../../ui/AskSomeone";
 import React, { useState } from "react";
-import { Text, View, Pressable } from "react-native";
-import { router } from "expo-router";
+import { Platform, Text, View, Pressable } from "react-native";
+import { router, useLocalSearchParams } from "expo-router";
 import { useVillage, taskDate } from "../../state/VillageContext";
-import { serviceFor } from "../../domain/catalog";
+import { serviceFor, ideas } from "../../domain/catalog";
 import { reminderDate, nextSteps } from "../../domain/model";
 import { Button, Chip, Screen, Sheet } from "../../ui/Elements";
 import { Icon } from "../../ui/Icon";
 import { c, s } from "../../ui/theme";
 export default function Plan() {
   const { state, complete, removeTask, remind, busy } = useVillage();
-  const [showDone, setShowDone] = useState(false),
-    [reminder, setReminder] = useState<string | null>(null);
+  const { focus } = useLocalSearchParams<{ focus?: string }>();
+  const showDone = focus === "done";
+  const setShowDone = (done: boolean) =>
+    router.setParams({ focus: done ? "done" : "next" });
+  const [reminder, setReminder] = useState<string | null>(null);
   const shown = showDone ? state.tasks.filter((t) => t.done) : nextSteps(state),
     pending = state.tasks.filter((t) => !t.done).length;
   const allDone = state.tasks.length > 0 && pending === 0;
   return (
     <Screen
       eyebrow="ONE THING AT A TIME"
-      title="A little lighter."
-      subtitle="A place for small next steps. Nothing has to happen all at once."
+      title="My plan"
+      subtitle={
+        Platform.OS === "web"
+          ? "Small steps for this week. Your plan stays in this browser tab."
+          : "Choose one small thing for this week. Set a reminder if it helps."
+      }
     >
       <Button
         title="Add a next step"
         icon="plus"
         disabled={state.tasks.length >= 25}
-        onPress={() => router.push("/step/new")}
+        onPress={() =>
+          router.push({
+            pathname: "/step/new",
+            params: { category: state.village.needs.at(-1) },
+          })
+        }
       />
       {state.tasks.length >= 25 && (
         <Text style={s.small}>
@@ -124,6 +137,17 @@ export default function Plan() {
               </Text>
             </View>
           </View>
+          {!item.done &&
+            (item.title === ideas[item.category].steps[1] ? (
+              <AskSomeone slug={item.category} />
+            ) : (
+              <Button
+                secondary
+                title={`See ${serviceFor(item.category)?.shortTitle.toLowerCase()} options`}
+                icon="arrow"
+                onPress={() => router.push(`/support/${item.category}`)}
+              />
+            ))}
           {!!item.reminderAt && (
             <Text style={s.small}>Reminder time · {taskDate(item)}</Text>
           )}
@@ -136,7 +160,7 @@ export default function Plan() {
             <Text style={s.link}>Edit step</Text>
           </Pressable>
           <View style={s.between}>
-            {!item.done ? (
+            {!item.done && Platform.OS !== "web" ? (
               <Pressable
                 disabled={busy}
                 accessibilityRole="button"
@@ -150,7 +174,9 @@ export default function Plan() {
                 </Text>
               </Pressable>
             ) : (
-              <Text style={s.small}>A little less on your plate.</Text>
+              <Text style={s.small}>
+                {item.done ? "A little less on your plate." : "Still to do"}
+              </Text>
             )}
             <Pressable
               disabled={busy}
