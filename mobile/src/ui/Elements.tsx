@@ -92,11 +92,13 @@ export function Screen({
   title,
   eyebrow,
   subtitle,
+  wide = false,
 }: {
   children: React.ReactNode;
   title?: string;
   eyebrow?: string;
   subtitle?: string;
+  wide?: boolean;
 }) {
   return (
     <SafeAreaView edges={["top"]} style={s.page}>
@@ -106,7 +108,7 @@ export function Screen({
       >
         <ScrollView
           keyboardShouldPersistTaps="handled"
-          contentContainerStyle={s.content}
+          contentContainerStyle={[s.content, wide && { maxWidth: 1050 }]}
         >
           {eyebrow && <Text style={s.eyebrow}>{eyebrow}</Text>}
           {title && (
@@ -125,9 +127,16 @@ export function Screen({
 }
 export function Brand() {
   return (
-    <View style={s.row}>
-      <Mark />
-      <Text style={{ fontFamily: f.heading, fontSize: 25, color: c.forest }}>
+    <View style={[s.row, { gap: 7 }]}>
+      <Mark size={35} />
+      <Text
+        style={{
+          fontFamily: f.heading,
+          fontSize: 26,
+          letterSpacing: -1,
+          color: c.forest,
+        }}
+      >
         <Text style={{ fontFamily: f.italic }}>your</Text> village
       </Text>
     </View>
@@ -268,6 +277,7 @@ const styles = StyleSheet.create({
   },
   chip: {
     minHeight: 44,
+    maxWidth: "100%",
     paddingVertical: 11,
     paddingHorizontal: 14,
     borderRadius: 23,

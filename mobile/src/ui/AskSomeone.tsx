@@ -4,7 +4,13 @@ import { ideas, serviceFor } from "../domain/catalog";
 import { Sheet, Button } from "./Elements";
 import { s } from "./theme";
 
-export function AskSomeone({ slug }: { slug: string }) {
+export function AskSomeone({
+  slug,
+  title = "Ask someone I know",
+}: {
+  slug: string;
+  title?: string;
+}) {
   const [open, setOpen] = useState(false);
   const [message, setMessage] = useState(ideas[slug]?.ask ?? "");
   const [note, setNote] = useState("");
@@ -30,7 +36,7 @@ export function AskSomeone({ slug }: { slug: string }) {
   return (
     <>
       <Button
-        title="Ask someone I know"
+        title={title}
         icon="share"
         secondary
         onPress={() => setOpen(true)}

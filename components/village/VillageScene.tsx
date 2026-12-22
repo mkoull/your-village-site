@@ -1,7 +1,7 @@
 "use client";
 import { useId, useState, type CSSProperties } from "react";
-import Link from "next/link";
 import { services } from "@/content/services";
+import PlannerLink from "./PlannerLink";
 import VillageMark from "@/components/ui/VillageMark";
 import VillageInteractionHint from "@/components/ui/VillageInteractionHint";
 import { useVillage } from "./VillageProvider";
@@ -9,11 +9,15 @@ import { useVillage } from "./VillageProvider";
 /** One interactive scene and one saved village, wherever someone starts. */
 export default function VillageScene({
   home = false,
+  planner = false,
+  onShowChoices,
   review = false,
   onReview,
   activeSlug,
 }: {
   home?: boolean;
+  planner?: boolean;
+  onShowChoices?: () => void;
   review?: boolean;
   onReview?: (slug: string) => void;
   activeSlug?: string;
@@ -21,6 +25,9 @@ export default function VillageScene({
   const { draft, setNeed, ready } = useVillage();
   const captionId = useId();
   const count = draft.needs.length;
+  const latest = services.find(
+    (service) => service.slug === draft.needs.at(-1),
+  );
   const [lastChange, setLastChange] = useState<{
     slug: string;
     added: boolean;
@@ -32,19 +39,23 @@ export default function VillageScene({
   );
   return (
     <figure
-      className={`village-lights ${home ? "village-lights-home" : ""}`}
+      className={`village-lights ${home || planner ? "village-lights-home" : ""}`}
       data-has-support={count > 0}
       style={{ "--village-warmth": count / services.length } as CSSProperties}
     >
       <div className="village-lights-atmosphere" aria-hidden="true" />
       <div className="village-lights-heading">
         <h2 className="village-lights-title">
-          {review ? "Your circle of support." : "Light up your village."}
+          {review
+            ? "Your circle of support."
+            : home || planner
+              ? "What would help today?"
+              : "Your village"}
         </h2>
         <VillageInteractionHint id={`${captionId}-hint`}>
           {review
             ? "a light to explore your support."
-            : "a circle to save it. Again to remove it."}
+            : "a circle to save it. Select again to remove."}
         </VillageInteractionHint>
       </div>
       <div
@@ -123,10 +134,8 @@ export default function VillageScene({
                   className="village-light-icon"
                   dangerouslySetInnerHTML={{ __html: service.icon }}
                 />
-              </span>
-              <span className="village-light-label" aria-hidden="true">
-                {service.shortTitle}
                 <svg
+                  className="village-light-badge"
                   viewBox="0 0 16 16"
                   fill="none"
                   stroke="currentColor"
@@ -145,6 +154,9 @@ export default function VillageScene({
                   />
                 </svg>
               </span>
+              <span className="village-light-label" aria-hidden="true">
+                {service.shortTitle}
+              </span>
             </button>
           );
         })}
@@ -152,13 +164,13 @@ export default function VillageScene({
       <figcaption
         id={captionId}
         aria-live="polite"
-        className={home ? "sr-only" : "village-light-caption"}
+        className={home || planner ? "sr-only" : "village-light-caption"}
       >
         <span className="village-light-caption-title font-heading">
           {recentService
             ? `${recentService.shortTitle} ${lastChange?.added ? "added to" : "removed from"} your village.`
             : count
-              ? `${count} ${count === 1 ? "little light" : "little lights"}. Your own village.`
+              ? `${count} ${count === 1 ? "category" : "categories"} saved.`
               : "Your village starts with you."}
         </span>
         <span>
@@ -169,23 +181,21 @@ export default function VillageScene({
               : "Choose one kind of help, or a few. It’s up to you."}
         </span>
       </figcaption>
+      {planner && <PlannerLink />}
       {home && (
         <div className="village-light-next">
-          <Link
-            href={count ? "/my-village" : "/services"}
-            data-ready={count > 0}
+          <a
+            href="#explore-support"
+            data-ready={!!latest}
+            onClick={onShowChoices}
           >
-            <span>{count ? "Open my village" : "See all services"}</span>
-            <span className="village-light-next-end">
-              {count > 0 && (
-                <span className="village-light-next-count">
-                  {count}
-                  <span className="sr-only"> selected support categories</span>
-                </span>
-              )}
-              <span aria-hidden="true">→</span>
+            <span>
+              {latest
+                ? `See options for ${latest.shortTitle.toLowerCase()}`
+                : "Explore all options"}
             </span>
-          </Link>
+            <span aria-hidden="true">↓</span>
+          </a>
         </div>
       )}
     </figure>

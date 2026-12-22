@@ -20,7 +20,16 @@ test("each light has a distinct ask, short steps and independent routes", () => 
     );
     for (const provider of providers)
       assert.match(provider.href, /^https:\/\//);
-    const { steps, ask } = ideas[slug];
+    const { steps, ask, prompt, summary, request } = ideas[slug];
+    for (const label of [prompt, summary, request])
+      assert.ok(label.length > 0 && label.length <= 50);
+    assert.ok(
+      matchesSupport(
+        services.find((s) => s.slug === slug),
+        prompt,
+        existingSupport,
+      ),
+    );
     assert.ok(ask.length > 30 && ask.length <= 600);
     assert.equal(new Set(steps).size, 3);
     assert.ok(steps.every((t) => t.length && t.length <= 96));
@@ -36,6 +45,8 @@ test("a parent can use everyday words, needs or service names", () => {
     ["baby feeding", "lactation"],
     ["babysitter", "postpartum-carers"],
     ["life admin", "life-admin"],
+    ["help around the house", "cleaning"],
+    ["some adult company", "community"],
   ]) {
     assert.ok(
       services.some(

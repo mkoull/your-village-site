@@ -2,7 +2,7 @@ import { AskSomeone } from "../../ui/AskSomeone";
 import React from "react";
 import { Text, View, Pressable } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
-import { serviceFor, providersFor } from "../../domain/catalog";
+import { serviceFor, providersFor, ideas } from "../../domain/catalog";
 import { supportProgressOptions } from "../../domain/model";
 import { useVillage } from "../../state/VillageContext";
 import { Screen, Button, Chip, openWebsite } from "../../ui/Elements";
@@ -55,14 +55,19 @@ export default function SupportDetail() {
       <Text role="heading" aria-level={1} style={s.h1}>
         {service.title}
       </Text>
-      <Text style={[s.h3, { color: c.forest }]}>{service.tagline}</Text>
+      <Text style={[s.h3, { color: c.forest }]}>{ideas[slug].summary}</Text>
       <Button
-        title={selected ? "Saved to your village" : "Add to my village"}
+        title={selected ? "Saved · remove" : "Add to my village"}
         icon={selected ? "check" : "plus"}
-        disabled={selected}
-        onPress={() => select(slug, true)}
+        secondary={selected}
+        label={
+          selected
+            ? `Remove ${service.title} from my village`
+            : `Save ${service.title}`
+        }
+        onPress={() => select(slug, !selected)}
       />
-      <AskSomeone slug={slug} key={slug} />
+      <AskSomeone slug={slug} key={slug} title={ideas[slug].request} />
       <Text role="heading" aria-level={2} style={s.h2}>
         Explore services
       </Text>

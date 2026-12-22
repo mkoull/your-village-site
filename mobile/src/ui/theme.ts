@@ -68,7 +68,7 @@ export const s = StyleSheet.create({
   },
   input: {
     fontFamily: f.body,
-    fontSize: 15,
+    fontSize: 16,
     color: c.ink,
     minHeight: 52,
     paddingHorizontal: 16,

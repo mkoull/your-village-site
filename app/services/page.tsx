@@ -43,15 +43,15 @@ export default function ServicesPage() {
               Explore services
             </p>
             <h1 className="text-h1 font-heading">
-              Find the support
+              Help for your family
               <br />
-              <em className="text-text-sage">that fits your life.</em>
+              <em className="text-text-sage">and for you.</em>
             </h1>
           </div>
           <div className="max-w-sm">
             <p className="text-text-muted mb-5">
-              Find a starting point for what you need. Read a little more, save
-              what helps, and contact services when you’re ready.
+              Search for something you need, like dinner or a babysitter. Open
+              any category to find services or draft a message to a friend.
             </p>
             <Link
               href="/my-village"
@@ -67,7 +67,7 @@ export default function ServicesPage() {
         <div className="catalogue-tools">
           <div className="catalogue-search">
             <label htmlFor="service-search">
-              What would make life lighter?
+              What do you need a hand with?
             </label>
             <div className="catalogue-search-input">
               <svg

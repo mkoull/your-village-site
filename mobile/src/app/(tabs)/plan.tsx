@@ -9,14 +9,27 @@ import { Button, Chip, Screen, Sheet } from "../../ui/Elements";
 import { Icon } from "../../ui/Icon";
 import { c, s } from "../../ui/theme";
 export default function Plan() {
-  const { state, complete, removeTask, remind, busy } = useVillage();
+  const {
+    state,
+    complete,
+    removeTask,
+    remind,
+    busy,
+    task: addTask,
+  } = useVillage();
   const { focus } = useLocalSearchParams<{ focus?: string }>();
-  const showDone = focus === "done";
+  const showDone = state.tasks.length > 0 && focus === "done";
   const setShowDone = (done: boolean) =>
     router.setParams({ focus: done ? "done" : "next" });
   const [reminder, setReminder] = useState<string | null>(null);
   const shown = showDone ? state.tasks.filter((t) => t.done) : nextSteps(state),
     pending = state.tasks.filter((t) => !t.done).length;
+  const [selectedNeed, setSelectedNeed] = useState("");
+  const choices = state.village.needs;
+  const suggestion = choices.includes(selectedNeed)
+    ? selectedNeed
+    : choices.at(-1);
+  const [adding, setAdding] = useState(false);
   const allDone = state.tasks.length > 0 && pending === 0;
   return (
     <Screen
@@ -28,62 +41,128 @@ export default function Plan() {
           : "Choose one small thing for this week. Set a reminder if it helps."
       }
     >
-      <Button
-        title="Add a next step"
-        icon="plus"
-        disabled={state.tasks.length >= 25}
-        onPress={() =>
-          router.push({
-            pathname: "/step/new",
-            params: { category: state.village.needs.at(-1) },
-          })
-        }
-      />
+      {(!!state.tasks.length || !suggestion) && (
+        <Button
+          title="Add a next step"
+          icon="plus"
+          disabled={state.tasks.length >= 25}
+          onPress={() =>
+            router.push({
+              pathname: "/step/new",
+              params: { category: suggestion },
+            })
+          }
+        />
+      )}
       {state.tasks.length >= 25 && (
         <Text style={s.small}>
           Your plan has 25 steps. Remove a finished step to make room for
           another.
         </Text>
       )}
-      <View style={s.wrap}>
-        <Chip
-          title={`Next steps · ${pending}`}
-          selected={!showDone}
-          onPress={() => setShowDone(false)}
-        />
-        <Chip
-          title={`Done · ${state.tasks.length - pending}`}
-          selected={showDone}
-          onPress={() => setShowDone(true)}
-        />
-      </View>
-      {shown.length === 0 && (
-        <View
-          style={[s.card, { backgroundColor: c.sage, paddingVertical: 30 }]}
-        >
-          <Icon name={showDone ? "check" : "plan"} size={30} />
-          <Text style={s.h2}>
-            {showDone
-              ? "Every small step counts."
-              : allDone
-                ? "You’ve made a little room."
-                : "A little breathing room."}
-          </Text>
-          <Text style={s.body}>
-            {showDone
-              ? "Your finished steps will live here."
-              : allDone
-                ? "Your next steps are done. Take a moment for yourself, or find your finished steps in Done."
-                : "Ask about a delivery. Look into childcare. Choose one useful thing to come back to."}
-          </Text>
-          {!showDone && !allDone && (
-            <Button
-              secondary
-              title="Find support to explore"
-              onPress={() => router.push("/explore")}
-            />
-          )}
+      {!!state.tasks.length && (
+        <View style={s.wrap}>
+          <Chip
+            title={`Next steps · ${pending}`}
+            selected={!showDone}
+            onPress={() => setShowDone(false)}
+          />
+          <Chip
+            title={`Done · ${state.tasks.length - pending}`}
+            selected={showDone}
+            onPress={() => setShowDone(true)}
+          />
         </View>
+      )}
+      {!state.tasks.length && suggestion ? (
+        <View style={[s.card, { backgroundColor: c.sage }]}>
+          <Text style={s.eyebrow}>FROM YOUR VILLAGE</Text>
+          <Text role="heading" aria-level={2} style={s.h2}>
+            Start with {serviceFor(suggestion)?.shortTitle.toLowerCase()}
+          </Text>
+          {choices.length > 1 && (
+            <View style={s.wrap}>
+              {choices.map((slug) => (
+                <Chip
+                  key={slug}
+                  title={serviceFor(slug)!.shortTitle}
+                  selected={slug === suggestion}
+                  onPress={() => setSelectedNeed(slug)}
+                />
+              ))}
+            </View>
+          )}
+          <Text style={s.body}>
+            Pick a step to add it to your plan. You can change it later.
+          </Text>
+          {ideas[suggestion].steps.map((title) => (
+            <Pressable
+              key={title}
+              accessibilityRole="button"
+              accessibilityLabel={`Add to plan · ${title}`}
+              disabled={busy || adding}
+              style={({ pressed }) => [
+                s.card,
+                s.row,
+                { padding: 14, backgroundColor: pressed ? c.paper : c.cream },
+              ]}
+              onPress={async () => {
+                if (adding) return;
+                setAdding(true);
+                try {
+                  if (await addTask(title, suggestion)) setShowDone(false);
+                } finally {
+                  setAdding(false);
+                }
+              }}
+            >
+              <Text style={[s.label, { flex: 1, lineHeight: 20 }]}>
+                {title}
+              </Text>
+              <Icon name="plus" size={18} />
+            </Pressable>
+          ))}
+          <Button
+            title="See all categories"
+            secondary
+            icon="plus"
+            onPress={() =>
+              router.push({
+                pathname: "/step/new",
+                params: { category: suggestion },
+              })
+            }
+          />
+        </View>
+      ) : (
+        shown.length === 0 && (
+          <View
+            style={[s.card, { backgroundColor: c.sage, paddingVertical: 30 }]}
+          >
+            <Icon name={showDone ? "check" : "plan"} size={30} />
+            <Text style={s.h2}>
+              {showDone
+                ? "No completed steps yet"
+                : allDone
+                  ? "You’re all caught up."
+                  : "What’s on your mind?"}
+            </Text>
+            <Text style={s.body}>
+              {showDone
+                ? "Your finished steps will live here."
+                : allDone
+                  ? "You can find your finished steps in Done."
+                  : "A meal delivery, a child care enquiry or a call with a friend. Save a kind of support for ideas, or add a step above."}
+            </Text>
+            {!showDone && !allDone && (
+              <Button
+                secondary
+                title="Find support"
+                onPress={() => router.push("/explore")}
+              />
+            )}
+          </View>
+        )
       )}
       {shown.map((item) => (
         <View key={item.id} style={s.card}>

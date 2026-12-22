@@ -1,16 +1,25 @@
 import React, { useState } from "react";
-import { Text, View, Pressable, TextInput, Platform } from "react-native";
+import {
+  Text,
+  View,
+  Pressable,
+  TextInput,
+  Platform,
+  Image,
+  useWindowDimensions,
+} from "react-native";
 import { router } from "expo-router";
 import { useVillage } from "../../state/VillageContext";
 import {
   services,
   serviceFor,
-  providersFor,
+  ideas,
   supportRoles,
 } from "../../domain/catalog";
 import { supportProgressOptions } from "../../domain/model";
 import { Brand, Button, Chip, Screen, Sheet } from "../../ui/Elements";
 import { VillageScene } from "../../ui/VillageScene";
+import { AskSomeone } from "../../ui/AskSomeone";
 import { NextStepCard } from "../../ui/NextStepCard";
 import { Icon } from "../../ui/Icon";
 import { c, f, s } from "../../ui/theme";
@@ -23,105 +32,158 @@ export default function Home() {
     [editing, setEditing] = useState<string | null>(null),
     [formError, setFormError] = useState("");
   const count = state.village.needs.length;
+  const { width, fontScale } = useWindowDimensions();
+  const wide = width >= 880 && fontScale <= 1.15;
+  const recent = state.village.needs.at(-1);
+  const [returning] = useState(
+    () => !!(state.tasks.length || state.people.length || state.welcomed),
+  );
   const closeEditor = () => {
     if (!saving) setAdding(false);
   };
   return (
-    <Screen>
-      <View style={s.between}>
+    <Screen wide={wide}>
+      <View style={[s.between, { flexWrap: "wrap", gap: 6 }]}>
         <Brand />
-        <View style={{ backgroundColor: c.sage, borderRadius: 20, padding: 9 }}>
-          <Text style={[s.small, { color: c.forest }]}>
-            {count
-              ? `${count} saved`
-              : Platform.OS === "web"
-                ? "This tab"
-                : "Your space"}
-          </Text>
+        <Text
+          accessibilityLiveRegion="polite"
+          style={[s.small, { color: c.forest }]}
+        >
+          {count ? `${count} saved` : "Family planner"}
+        </Text>
+      </View>
+      <View
+        style={
+          wide
+            ? { flexDirection: "row", gap: 48, alignItems: "flex-start" }
+            : { gap: 24 }
+        }
+      >
+        <View style={[{ gap: 18 }, wide && { flex: 1 }]}>
+          <View style={{ gap: 8 }}>
+            <Text
+              role="heading"
+              aria-level={1}
+              style={[
+                s.h1,
+                width < 435 && {
+                  fontSize: width < 360 ? 26 : 31,
+                  lineHeight: 36,
+                },
+              ]}
+            >
+              {returning ? "Welcome " : "What would help "}
+              <Text style={{ fontFamily: f.italic, color: c.forest }}>
+                {returning ? "back." : "today?"}
+              </Text>
+            </Text>
+            <Text style={s.body}>
+              {returning
+                ? "Pick up your plan or choose something new for today."
+                : "Find a service, ask a friend or plan one thing for this week."}
+            </Text>
+          </View>
+          <VillageScene />
+        </View>
+        <View style={[{ gap: 18 }, wide && { flex: 1, paddingTop: 4 }]}>
+          {!!state.tasks.length && <NextStepCard />}
+          {recent ? (
+            <>
+              <View style={[s.between, { flexWrap: "wrap", gap: 4 }]}>
+                <Text role="heading" aria-level={2} style={s.h2}>
+                  Saved support
+                </Text>
+                <Pressable
+                  accessibilityRole="button"
+                  onPress={() => router.push("/explore")}
+                  style={{ minHeight: 44, justifyContent: "center" }}
+                >
+                  <Text style={s.link}>Explore more</Text>
+                </Pressable>
+              </View>
+              {state.village.needs.map((slug) => {
+                const service = serviceFor(slug)!;
+                const progress = supportProgressOptions.find(
+                  (p) =>
+                    p.value === (state.village.progress[slug] || "exploring"),
+                );
+                return (
+                  <Pressable
+                    key={slug}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Open ${service.title}`}
+                    onPress={() => router.push(`/support/${slug}`)}
+                    style={[s.card, s.row]}
+                  >
+                    <View
+                      style={{
+                        backgroundColor: "#F6EBCB",
+                        padding: 12,
+                        borderRadius: 18,
+                      }}
+                    >
+                      <Icon name={slug} />
+                    </View>
+                    <View style={{ flex: 1, gap: 4 }}>
+                      <Text style={s.h3}>{service.shortTitle}</Text>
+                      <Text style={s.small}>{ideas[slug].summary}</Text>
+                      <Text
+                        style={{
+                          fontFamily: f.medium,
+                          fontSize: 11,
+                          color: c.forest,
+                        }}
+                      >
+                        {progress?.label}
+                      </Text>
+                    </View>
+                    <Icon name="arrow" size={18} />
+                  </Pressable>
+                );
+              })}
+              {!state.tasks.length && (
+                <Button
+                  title="Choose a step for this week"
+                  icon="plan"
+                  onPress={() => router.push("/plan")}
+                />
+              )}
+            </>
+          ) : (
+            <View style={[s.card, { padding: 0, overflow: "hidden", gap: 0 }]}>
+              <Image
+                source={require("../../../assets/over-tea.jpg")}
+                accessible={false}
+                style={{ width: "100%", aspectRatio: 2.05 }}
+              />
+              <View style={{ gap: 14, padding: 20 }}>
+                <Text role="heading" aria-level={2} style={s.h2}>
+                  “Let me know how I can help.”
+                </Text>
+                <Text style={s.body}>
+                  If someone’s offered, here are a few ways to take them up on
+                  it. You can change every word.
+                </Text>
+                {["food", "sleep", "counselling"].map((slug) => (
+                  <AskSomeone
+                    key={slug}
+                    slug={slug}
+                    title={ideas[slug].request}
+                  />
+                ))}
+              </View>
+            </View>
+          )}
         </View>
       </View>
-      <View style={{ gap: 8 }}>
-        <Text
-          role="heading"
-          aria-level={1}
-          style={[s.h1, { fontSize: 35, lineHeight: 39 }]}
-        >
-          What would help{" "}
-          <Text style={{ fontFamily: f.italic, color: c.forest }}>today?</Text>
-        </Text>
-        <Text style={s.body}>Tap to save. Tap again to remove.</Text>
-      </View>
-      <VillageScene />
-      {!!state.tasks.length && <NextStepCard />}
-      <View style={s.between}>
-        <Text role="heading" aria-level={2} style={s.h2}>
-          Saved support
-        </Text>
-        <Pressable
-          accessibilityRole="button"
-          onPress={() => router.push("/explore")}
-          style={{ minHeight: 44, justifyContent: "center" }}
-        >
-          <Text style={s.link}>Explore more</Text>
-        </Pressable>
-      </View>
-      {count === 0 ? (
-        <Text style={[s.body, { marginTop: -12 }]}>
-          Pick as many lights as you like, or browse the full list first.
-        </Text>
-      ) : (
-        state.village.needs.map((slug) => {
-          const service = serviceFor(slug)!;
-          const progress = supportProgressOptions.find(
-            (p) => p.value === (state.village.progress[slug] || "exploring"),
-          );
-          return (
-            <Pressable
-              key={slug}
-              accessibilityRole="button"
-              accessibilityLabel={`Open ${service.title}`}
-              onPress={() => router.push(`/support/${slug}`)}
-              style={[s.card, s.row]}
-            >
-              <View
-                style={{
-                  backgroundColor: "#F6EBCB",
-                  padding: 12,
-                  borderRadius: 18,
-                }}
-              >
-                <Icon name={slug} />
-              </View>
-              <View style={{ flex: 1, gap: 4 }}>
-                <Text style={s.h3}>{service.shortTitle}</Text>
-                <Text style={s.small}>
-                  {providersFor(slug)
-                    .map((p) => p.name)
-                    .join(" · ")}
-                </Text>
-                <Text
-                  style={{
-                    fontFamily: f.medium,
-                    fontSize: 11,
-                    color: c.forest,
-                  }}
-                >
-                  {progress?.label}
-                </Text>
-              </View>
-              <Icon name="arrow" size={18} />
-            </Pressable>
-          );
-        })
-      )}
       <View style={s.divider} />
       <View style={{ gap: 7 }}>
         <Text role="heading" aria-level={2} style={s.h2}>
-          Already in your corner
+          Who’s in your corner?
         </Text>
         <Text style={s.body}>
-          A friend who cooks. Your regular cleaner. The people and support you
-          already lean on.
+          Keep track of the people you already turn to and what they can help
+          with. Adding someone here won’t contact them.
         </Text>
       </View>
       {state.people.map((p) => (
@@ -160,14 +222,14 @@ export default function Home() {
         </View>
       ))}
       <Button
-        title="Add existing support"
+        title="Add someone I know"
         secondary
         icon="plus"
         disabled={state.people.length >= 12}
         onPress={() => {
           setEditing(null);
           setLabel("");
-          setCategory("food");
+          setCategory(recent ?? "food");
           setFormError("");
           setAdding(true);
         }}

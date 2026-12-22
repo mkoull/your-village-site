@@ -32,11 +32,11 @@ export function StepEditor({
   return (
     <Screen
       eyebrow={task ? "YOUR PLAN, AT YOUR PACE" : "YOUR NEXT STEP"}
-      title={task ? "Make it your own." : "One small thing."}
+      title={task ? "Edit this step" : "Add a next step"}
       subtitle={
         task
           ? "Adjust this step as life changes."
-          : "Make a little room for something that helps."
+          : "Pick something you’d like to come back to this week."
       }
     >
       <Text style={s.label}>What would you like to do?</Text>

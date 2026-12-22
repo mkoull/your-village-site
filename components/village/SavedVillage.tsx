@@ -56,9 +56,6 @@ export default function SavedVillage() {
       filter === "all" ||
       (draft.progress[service.slug] || "exploring") === filter,
   );
-  const nextSupport = selected.find(
-    (service) => (draft.progress[service.slug] || "exploring") === "exploring",
-  );
 
   const displayed = undo?.slug
     ? undo.draft.needs.flatMap((slug) =>
@@ -127,19 +124,20 @@ export default function SavedVillage() {
       <Container>
         <header className="village-builder-header">
           <div>
-            <p className="village-step-eyebrow">
-              My village · Your support, together
-            </p>
+            <p className="village-step-eyebrow">My village</p>
             <h1 className="font-heading">
-              Your village.
-              <br />
-              <em className="text-text-sage">Your next step.</em>
+              Your support, <em className="text-text-sage">in one place.</em>
             </h1>
           </div>
-          <p className="text-sm text-text-muted">
-            Explore services, get a message ready for a friend, or add one small
-            step to your plan.
-          </p>
+          {selected.length > 0 && (
+            <div className="saved-planner-entry">
+              <PlannerLink />
+              <p>
+                Choose a step for this week. Your plan stays separate in this
+                tab.
+              </p>
+            </div>
+          )}
         </header>
         {!ready ? (
           <p role="status" className="py-12">
@@ -157,7 +155,7 @@ export default function SavedVillage() {
                   tabIndex={-1}
                   className="font-heading text-3xl mb-4"
                 >
-                  Your village starts with you.
+                  What would help today?
                 </h2>
                 <p className="text-sm text-text-muted mb-6">
                   Choose what would help, and we’ll bring the relevant service
@@ -176,7 +174,7 @@ export default function SavedVillage() {
                   </Link>
                 </div>
                 <div className="village-empty-starts">
-                  <p>A little inspiration</p>
+                  <p>Or go straight to a service</p>
                   {services
                     .filter((service) =>
                       ["food", "sleep", "community"].includes(service.slug),
@@ -202,9 +200,7 @@ export default function SavedVillage() {
                 <div className="village-saved-toolbar">
                   <div>
                     <p>
-                      {selected.length}{" "}
-                      {selected.length === 1 ? "kind" : "kinds"} of support
-                      saved · {counts[2].count} in place
+                      {selected.length} saved · {counts[2].count} in place
                     </p>
                     <p className="village-save-explanation">
                       {remembered
@@ -216,7 +212,7 @@ export default function SavedVillage() {
                         href="#keep-my-village"
                         className="underline underline-offset-4"
                       >
-                        Keep my village for later
+                        Keep for later
                       </a>
                     </p>
                   </div>
@@ -224,57 +220,30 @@ export default function SavedVillage() {
                     href="/get-started"
                     className="text-sm text-text-sage underline underline-offset-4"
                   >
-                    Edit my choices <ArrowUpRight />
+                    Edit choices <ArrowUpRight />
                   </Link>
                 </div>
-                <section
-                  className="village-next-action"
-                  aria-labelledby="village-next-action-heading"
-                >
-                  <div>
-                    <p className="village-step-eyebrow">One small next step</p>
-                    <h2
-                      id="village-next-action-heading"
-                      className="font-heading"
-                    >
-                      {nextSupport
-                        ? `Start with ${nextSupport.shortTitle.toLowerCase()}.`
-                        : "Keep your support close."}
-                    </h2>
-                    <p>
-                      {nextSupport
-                        ? `One idea for today — ${ideas[nextSupport.slug].steps[0].toLowerCase()}.`
-                        : counts[1].count
-                          ? "Made contact? Check back with the service when you’re ready, then update your progress when support is in place."
-                          : "Your saved support is marked as in place. You can change your progress or add something else whenever you need."}
-                    </p>
-                  </div>
-                  {nextSupport ? (
-                    <button
-                      type="button"
-                      onClick={() => focusSupport(nextSupport.slug)}
-                    >
-                      See {nextSupport.shortTitle.toLowerCase()} support{" "}
-                      <span aria-hidden="true">↓</span>
-                    </button>
-                  ) : (
-                    <Link href="/services">
-                      Explore more support <span aria-hidden="true">→</span>
-                    </Link>
-                  )}
-                </section>
-                <section className="planner-bridge">
-                  <div>
-                    <h2 className="font-heading text-2xl">
-                      Make a plan for this week
-                    </h2>
-                    <p>
-                      Copy your choices into the planner to pick small steps and
-                      tick them off. Your plan stays separate in this tab.
-                    </p>
-                  </div>
-                  <PlannerLink />
-                </section>
+                {selected.length > 1 && (
+                  <nav
+                    aria-label="Jump to saved support"
+                    className="saved-shortcuts"
+                  >
+                    {selected.map((item) => (
+                      <button
+                        type="button"
+                        key={item.slug}
+                        onClick={() => focusSupport(item.slug)}
+                      >
+                        <span
+                          dangerouslySetInnerHTML={{ __html: item.icon }}
+                          aria-hidden="true"
+                        />
+                        {item.shortTitle}
+                        <span aria-hidden="true">↓</span>
+                      </button>
+                    ))}
+                  </nav>
+                )}
                 <div className="village-builder-layout">
                   <section
                     className="village-builder-panel"
@@ -284,62 +253,67 @@ export default function SavedVillage() {
                       ref={heading}
                       tabIndex={-1}
                       id="saved-support-heading"
-                      className="font-heading text-3xl mb-3 scroll-mt-28"
+                      className="sr-only focus:not-sr-only scroll-mt-28"
                     >
                       Your saved support.
                     </h2>
-                    <p className="text-sm text-text-muted mb-5">
-                      Explore each service, then update your progress as you go.
-                      These are your own notes, not booking confirmations.
-                    </p>
-                    <details className="village-filter-tools">
-                      <summary>
-                        Filter saved support{" "}
-                        {filter !== "all" && (
-                          <span>
-                            ·{" "}
-                            {
-                              supportProgressOptions.find(
-                                (option) => option.value === filter,
-                              )?.label
-                            }
-                          </span>
-                        )}
-                      </summary>
-                      <div
-                        className="village-progress-filters builder-options"
-                        role="group"
-                        aria-label="Filter my support"
-                      >
-                        <button
-                          type="button"
-                          aria-pressed={filter === "all"}
-                          onClick={() => {
-                            setFilter("all");
-                            setUndo(null);
-                          }}
+                    {(selected.length > 1 || filter !== "all") && (
+                      <details className="village-filter-tools">
+                        <summary>
+                          Filter saved support{" "}
+                          {filter !== "all" && (
+                            <span>
+                              ·{" "}
+                              {
+                                supportProgressOptions.find(
+                                  (option) => option.value === filter,
+                                )?.label
+                              }
+                            </span>
+                          )}
+                        </summary>
+                        <div
+                          className="village-progress-filters builder-options"
+                          role="group"
+                          aria-label="Filter my support"
                         >
-                          All ({selected.length})
-                        </button>
-                        {counts.map((option) => (
                           <button
-                            key={option.value}
                             type="button"
-                            aria-pressed={filter === option.value}
+                            aria-pressed={filter === "all"}
                             onClick={() => {
-                              setFilter(option.value);
+                              setFilter("all");
                               setUndo(null);
                             }}
                           >
-                            {option.value === "contacted"
-                              ? "Contact made"
-                              : option.label}{" "}
-                            ({option.count})
+                            All ({selected.length})
                           </button>
-                        ))}
-                      </div>
-                    </details>
-                    <p role="status" className="text-xs text-text-muted my-4">
+                          {counts.map((option) => (
+                            <button
+                              key={option.value}
+                              type="button"
+                              aria-pressed={filter === option.value}
+                              onClick={() => {
+                                setFilter(option.value);
+                                setUndo(null);
+                              }}
+                            >
+                              {option.value === "contacted"
+                                ? "Contact made"
+                                : option.label}{" "}
+                              ({option.count})
+                            </button>
+                          ))}
+                        </div>
+                      </details>
+                    )}
+                    <p
+                      role="status"
+                      className={
+                        filter === "all"
+                          ? "sr-only"
+                          : "text-xs text-text-muted my-4"
+                      }
+                    >
                       Showing {visible.length} of {selected.length} saved{" "}
                       {selected.length === 1 ? "category" : "categories"}
                     </p>
@@ -371,7 +345,7 @@ export default function SavedVillage() {
                                   {service.title}
                                 </h3>
                                 <p className="text-sm text-text-muted mt-1">
-                                  {service.tagline}
+                                  {ideas[service.slug].summary}
                                 </p>
                               </div>
                               <button

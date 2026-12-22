@@ -49,14 +49,13 @@ function ChooseSupport() {
               Build your village · Choose support
             </p>
             <h1 className="font-heading">
-              What would make
+              What would help
               <br />
-              <em className="text-text-sage">life lighter?</em>
+              <em className="text-text-sage">today?</em>
             </h1>
           </div>
           <p className="text-sm text-text-muted">
-            Choose one kind of help, or a few. Next, you’ll see services to
-            explore and a place to keep track. No contact details needed.
+            Pick as many as you like. We’ll put the service links and a message you can edit in one place. No sign-up needed.
           </p>
         </header>
         {!ready ? (
@@ -74,10 +73,10 @@ function ChooseSupport() {
                 tabIndex={-1}
                 className="font-heading text-3xl mb-3 scroll-mt-24"
               >
-                Start with what you need.
+                Choose your support
               </h2>
               <p className="text-sm text-text-muted mb-6">
-                Each choice lights up your village. Tap again to remove it.
+                Select a category to save it. Select it again to remove it.
               </p>
               {error && (
                 <p role="alert" className="text-sm text-red-800 my-4">
