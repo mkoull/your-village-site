@@ -20,7 +20,7 @@ import {
   selectSupport,
 } from "../domain/model";
 import type { MobileVillage, SupportProgress, Task } from "../domain/model";
-import { persistence } from "../platform/storage";
+import { persistence, browserPlan } from "../platform/storage";
 import {
   cancelAllReminders,
   cancelReminder,
@@ -35,6 +35,8 @@ type ContextValue = {
   loadError: boolean;
   busy: boolean;
   saveError: boolean;
+  remembered: boolean;
+  rememberPlan: (enabled: boolean) => boolean;
   notice: Notice;
   tell: (text: string, undo?: () => void) => void;
   dismiss: () => void;
@@ -49,8 +51,13 @@ type ContextValue = {
     category: string,
   ) => Promise<boolean>;
   removePerson: (id: string) => void;
-  task: (title: string, category: string) => Promise<boolean>;
-  changeTask: (id: string, title: string, category: string) => Promise<boolean>;
+  task: (title: string, category: string, day?: string) => Promise<boolean>;
+  changeTask: (
+    id: string,
+    title: string,
+    category: string,
+    day?: string | null,
+  ) => Promise<boolean>;
   complete: (id: string, done: boolean) => Promise<void>;
   removeTask: (id: string) => Promise<void>;
   remind: (id: string, date?: Date) => Promise<void>;
@@ -62,6 +69,7 @@ export function VillageProvider({ children }: { children: React.ReactNode }) {
   const current = useRef(state);
   const [ready, setReady] = useState(false);
   const [loadError, setLoadError] = useState(false);
+  const [remembered, setRemembered] = useState(false);
   const [saveError, setSaveError] = useState(false);
   const [busy, setBusy] = useState(false);
   const lock = useRef(false);
@@ -90,6 +98,7 @@ export function VillageProvider({ children }: { children: React.ReactNode }) {
           "Your village is open, but reminders could not be checked. Check them in My plan before relying on a nudge.",
         );
       }
+      setRemembered(browserPlan?.isRemembered() ?? false);
       current.current = saved;
       setState(saved);
       setLoadError(false);
@@ -105,6 +114,10 @@ export function VillageProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     void load();
+    return browserPlan?.subscribe(() => {
+      setNotice(null);
+      void load();
+    });
   }, [load]);
   async function update(change: (value: MobileVillage) => MobileVillage) {
     if (!ready || clearing.current) return false;
@@ -148,6 +161,18 @@ export function VillageProvider({ children }: { children: React.ReactNode }) {
     loadError,
     busy,
     saveError,
+    remembered,
+    rememberPlan: (enabled) => {
+      if (!browserPlan || clearing.current || !ready) return false;
+      try {
+        browserPlan.remember(enabled, current.current);
+        setRemembered(enabled);
+        setSaveError(false);
+        return true;
+      } catch {
+        return false;
+      }
+    },
     notice,
     tell,
     dismiss: () => setNotice(null),
@@ -234,9 +259,14 @@ export function VillageProvider({ children }: { children: React.ReactNode }) {
         return false;
       }
     },
-    task: async (title, category) => {
+    task: async (title, category, day) => {
       try {
-        const task = { id: randomUUID(), title, category };
+        const task = {
+          id: randomUUID(),
+          title,
+          category,
+          ...(day ? { day } : {}),
+        };
         addTask(current.current, task, slugs);
         if (await update((value) => addTask(value, task, slugs)))
           tell("Added to your plan.");
@@ -246,12 +276,14 @@ export function VillageProvider({ children }: { children: React.ReactNode }) {
         return false;
       }
     },
-    changeTask: async (id, title, category) => {
+    changeTask: async (id, title, category, day) => {
       if (!ready || clearing.current) return false;
       try {
-        editTask(current.current, id, title, category, slugs);
+        editTask(current.current, id, title, category, slugs, day);
         if (
-          await update((value) => editTask(value, id, title, category, slugs))
+          await update((value) =>
+            editTask(value, id, title, category, slugs, day),
+          )
         )
           tell("Your next step is updated.");
         return current.current.tasks.some((task) => task.id === id);
@@ -285,6 +317,7 @@ export function VillageProvider({ children }: { children: React.ReactNode }) {
               title: task.title,
               category: task.category,
               done: task.done,
+              day: task.day,
             };
             void update((value) =>
               value.tasks.length < 25
@@ -350,6 +383,7 @@ export function VillageProvider({ children }: { children: React.ReactNode }) {
       try {
         await cancelAllReminders();
         await persistence.clear();
+        setRemembered(false);
         const fresh = { ...emptyState(), welcomed: true };
         current.current = fresh;
         setState(fresh);

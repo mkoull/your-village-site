@@ -10,13 +10,13 @@ export const metadata: Metadata = {
 export default function AppPrivacyPage() {
   return (
     <InfoPage
-      eyebrow="Mobile app privacy · Updated 13 December 2026"
+      eyebrow="Mobile app privacy · Updated 22 December 2026"
       headline="Your village. Your information."
       intro="This covers the browser planner and the phone app in development. It is separate from the website and has no user account or cloud sync."
       sections={[
         [
           "What stays on your phone",
-          "The app stores the support categories and progress you choose, short labels for support you already have, next-step titles, completion status and any reminder times and identifiers. These entries stay in the phone’s secure storage and are not uploaded to a Village server. Use practical labels; leave contact details and health information out of your plan. Anyone who can open the app on your unlocked phone can see its contents.",
+          "The app stores the support categories and progress you choose, short labels for support you already have, next-step titles, planned dates, completion status and any reminder times and identifiers. These entries stay in the phone’s secure storage and are not uploaded to a Village server. Use practical labels; leave contact details and health information out of your plan. Anyone who can open the app on your unlocked phone can see its contents.",
         ],
         [
           "Reminders, when you choose them",
@@ -36,7 +36,7 @@ export default function AppPrivacyPage() {
         ],
         [
           "Changing phones and browser previews",
-          "There is no cloud backup, transfer or account recovery in this version. Keep a separate copy of anything important. The browser planner stores categories, progress, predefined support roles and step choices in tab storage. It can import a copy of your website categories and progress when you choose. They don’t sync. Closing the tab may remove the plan. Clear my village in Settings removes the planner copy only. Browser plans have no phone reminders. Edited requests stay in memory until closed. Only their text goes to the clipboard or sharing app you choose.",
+          "There is no cloud backup, transfer or account recovery in this version. Keep a separate copy of anything important. The browser planner stores categories, progress, predefined support roles, step choices, dates, completion status and random entry IDs in tab storage by default. If you tick Remember my plan, this browser keeps that information in local storage across visits. Anyone using the same browser can see the plan. Untick to remove the remembered copy and keep the plan only in this tab. It can import a copy of your website categories and progress when you choose. They don’t sync. Closing the tab may remove a tab-only plan. Clear my village in Settings removes the planner copy only. Browser plans have no phone reminders. Draft messages and the favours you select for a reply stay in memory until closed. Only their text goes to the clipboard or sharing app you choose.",
         ],
         [
           "Questions and changes",

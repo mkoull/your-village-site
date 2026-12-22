@@ -24,11 +24,11 @@ export default function AppSupportPage() {
         ],
         [
           "Next steps and reminders",
-          "Add a small next step from a service or My plan, then return to it at your own pace. Remind me asks your phone to schedule a nudge. If reminders are disabled, check Village’s notification permission and your phone’s Focus or Do Not Disturb settings. The browser planner cannot send phone reminders. Completing or removing a step cancels its reminder; Undo restores a removed step without a reminder, so choose a new time if needed.",
+          "In My plan, choose a day or keep a step open. Choose Change day to move it. To repeat a completed step, open Done and choose Plan again. Choosing a date does not set a reminder. Remind me asks your phone to schedule a nudge. If reminders are disabled, check Village’s notification permission and your phone’s Focus or Do Not Disturb settings. The browser planner cannot send phone reminders. Completing or removing a step cancels its reminder; Undo restores a removed step without a reminder, so choose a new time if needed.",
         ],
         [
           "Where your village is saved",
-          "The installed phone app saves on that device. It does not sync with this website or another phone. The browser planner keeps preset choices and steps in this tab through a refresh. Closing the tab may clear them. Copy choices adds your website selections once and preserves existing planner progress. If a save fails, keep the app open and use Retry; unsaved changes may disappear when you close it. If a saved copy cannot open, unlock the phone and try again before choosing Start fresh, which removes that copy.",
+          "The installed phone app saves on that device. It does not sync with this website or another phone. The browser planner keeps preset choices and steps in this tab through a refresh. Closing the tab may clear them. To return on a private device, tick Remember my plan in Settings. Untick it to remove the browser copy. Copy choices adds your website selections once and preserves existing planner progress. If a save fails, keep the app open and use Retry; unsaved changes may disappear when you close it. If a saved copy cannot open, unlock the phone and try again before choosing Start fresh, which removes that copy.",
         ],
         [
           "Sharing and clearing",

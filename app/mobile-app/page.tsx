@@ -21,8 +21,8 @@ const features = [
     "Keep a note of who can help with what. Adding someone to your plan won’t contact them.",
   ],
   [
-    "Take one small step",
-    "Pick one thing for this week. Try a ready-to-edit message or tick off a step when you’re done.",
+    "Plan a week that works for you",
+    "Pick a day, move a step or repeat something that worked. If a friend offers help, give them a few ways to pitch in with one editable text.",
   ],
 ] as const;
 
@@ -46,8 +46,7 @@ export default function MobileAppPage() {
             </p>
             <p className="mobile-intro-status">
               Choose a circle to save support, then copy your choices into the
-              planner. Your plan stays in this tab, separate from your website
-              list.
+              planner. Your plan and website shortlist stay separate.
             </p>
             <div className="mobile-intro-actions">
               <PlannerLink />
@@ -91,9 +90,10 @@ export default function MobileAppPage() {
             <p className="mobile-product-eyebrow">A SPACE OF YOUR OWN</p>
             <h2 id="mobile-privacy-heading">Your village stays with you.</h2>
             <p>
-              Closing this browser tab can clear your plan. Copy any messages
-              you want to keep. You can remove the whole plan at any time in
-              Settings.
+              Your plan stays in this tab by default. On a private device,
+              choose Remember my plan in Settings to come back later. Anyone
+              using this browser could see a remembered plan. You can turn it
+              off or clear your plan at any time.
             </p>
             <p className="mobile-intro-note">
               App Store and Google Play releases are in development. Services
