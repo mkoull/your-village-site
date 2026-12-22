@@ -194,7 +194,7 @@ export function RememberPlan() {
           setError(
             rememberPlan(!remembered)
               ? ""
-              : "Couldn’t change this setting. Check browser storage and reload before trying again.",
+              : "Couldn’t change this setting. Check whether another tab has a remembered plan or your browser blocks saving.",
           )
         }
       >

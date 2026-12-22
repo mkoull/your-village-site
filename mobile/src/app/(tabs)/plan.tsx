@@ -299,7 +299,11 @@ export default function Plan() {
                       nextWeek(item.day, today),
                     )
                   )
-                    setShowDone(false);
+                    choose(
+                      nextWeek(item.day, today) <= dayFrom(today, 13)
+                        ? nextWeek(item.day, today)
+                        : undefined,
+                    );
                 } finally {
                   setAdding(false);
                 }

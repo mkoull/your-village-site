@@ -26,6 +26,7 @@ export const browserPlan = {
   subscribe: (refresh: () => void) => {
     function sync(e: StorageEvent) {
       if (
+        plans.isRemembered() &&
         (e.key === rememberedKey || e.key === null) &&
         e.storageArea === window.localStorage
       )

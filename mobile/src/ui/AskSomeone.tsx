@@ -5,7 +5,13 @@ import { favours, offerMessage } from "../domain/offer";
 import { Sheet, Button, Chip } from "./Elements";
 import { s, c } from "./theme";
 
-function MessageEditor({ initial }: { initial: string }) {
+function MessageEditor({
+  initial,
+  onEdit,
+}: {
+  initial: string;
+  onEdit?: (text: string) => void;
+}) {
   const [message, setMessage] = useState(initial);
   const [note, setNote] = useState("");
   const copy = Platform.OS === "web" && !navigator.share;
@@ -25,7 +31,6 @@ function MessageEditor({ initial }: { initial: string }) {
 
   return (
     <>
-      {" "}
       <Text style={s.body}>
         Make it sound like you. Only this text goes into your message. You
         choose who gets it.
@@ -36,6 +41,7 @@ function MessageEditor({ initial }: { initial: string }) {
         value={message}
         onChangeText={(value) => {
           setMessage(value);
+          onEdit?.(value);
           setNote("");
         }}
         style={[
@@ -105,11 +111,13 @@ export function AskSomeone({
 export function ReplyToOffer() {
   const [open, setOpen] = useState(false);
   const [picks, setPicks] = useState<string[]>([]);
+  const [draft, setDraft] = useState<string>();
   const [preview, setPreview] = useState(false);
   function close() {
     setOpen(false);
     setPreview(false);
     setPicks([]);
+    setDraft(undefined);
   }
   return (
     <>
@@ -127,12 +135,14 @@ export function ReplyToOffer() {
         {open &&
           (preview ? (
             <>
-              <MessageEditor initial={offerMessage(picks)} />
+              <MessageEditor
+                initial={draft ?? offerMessage(picks)}
+                onEdit={setDraft}
+              />
               <Button
-                title="Start a new reply"
+                title="Change my choices"
                 secondary
                 onPress={() => {
-                  setPicks([]);
                   setPreview(false);
                 }}
               />
@@ -144,6 +154,12 @@ export function ReplyToOffer() {
                 friend can choose what suits them. Nothing else from your plan
                 is included.
               </Text>
+              {draft !== undefined && (
+                <Text style={s.small}>
+                  Changing a choice will replace your edited text with a new
+                  draft.
+                </Text>
+              )}
               <View style={s.wrap}>
                 {favours.map(({ slug, label }) => {
                   const selected = picks.includes(slug);
@@ -152,15 +168,17 @@ export function ReplyToOffer() {
                       key={slug}
                       title={label}
                       selected={selected}
-                      onPress={() =>
+                      disabled={!selected && picks.length >= 3}
+                      onPress={() => {
+                        setDraft(undefined);
                         setPicks((prev) =>
                           prev.includes(slug)
                             ? prev.filter((s) => s !== slug)
                             : prev.length < 3
                               ? [...prev, slug]
                               : prev,
-                        )
-                      }
+                        );
+                      }}
                     />
                   );
                 })}
@@ -170,7 +188,7 @@ export function ReplyToOffer() {
                 style={[s.small, { color: c.forest }]}
               >
                 {picks.length === 3
-                  ? "Three selected. Tap one to swap it."
+                  ? "Three selected. Remove one to choose another."
                   : `${picks.length} of 3 selected`}
               </Text>
               <Button

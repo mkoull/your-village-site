@@ -47,13 +47,12 @@ export function offerMessage(slugs: string[]) {
     .slice(0, 3)
     .map((f) => f.words);
   if (!actions.length) return "";
-  const last = actions.pop();
+  const last = actions.pop()!;
   const options = actions.length ? actions.join(", ") + " or " + last : last;
   return (
-    "Thanks for offering to help. Would you be able to " +
-    options +
-    " this week? " +
-    (actions.length ? "Any one of those would be lovely. " : "") +
-    "No pressure if this week’s busy."
+    `Thanks for offering. Could you ${options} this week? ` +
+    (actions.length
+      ? "Whatever’s easiest for you would be lovely."
+      : "It would mean a lot.")
   );
 }
