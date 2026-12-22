@@ -2,12 +2,17 @@
 import { useRef, useState, useEffect } from "react";
 import { ideas } from "@/content/practical-help";
 import { services } from "@/content/services";
-import { useVillage } from "./VillageProvider";
+import Image from "next/image";
+import overTea from "@/mobile/assets/over-tea.jpg";
 import Container from "@/components/ui/Container";
 
 function Message({ slug }: { slug: string }) {
-  const [message, setMessage] = useState(ideas[slug].ask);
-  const [status, setStatus] = useState("");
+  // Keep edits while comparing needs on this screen only. Never persist or submit a draft.
+  const [edits, setEdits] = useState<Record<string, string>>({});
+  const message = edits[slug] ?? ideas[slug].ask;
+  const [feedback, setFeedback] = useState({ slug, text: "" });
+  const status = feedback.slug === slug ? feedback.text : "";
+  const setStatus = (text: string) => setFeedback({ slug, text });
   const [shareable, setShareable] = useState(false);
   const field = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
@@ -34,7 +39,7 @@ function Message({ slug }: { slug: string }) {
   return (
     <div className="family-message">
       <label>
-        Make it sound like you
+        Your message
         <textarea
           ref={field}
           value={message}
@@ -42,7 +47,7 @@ function Message({ slug }: { slug: string }) {
           maxLength={600}
           rows={5}
           onChange={(e) => {
-            setMessage(e.target.value);
+            setEdits({ ...edits, [slug]: e.target.value });
             setStatus("");
           }}
         />
@@ -69,7 +74,7 @@ function Message({ slug }: { slug: string }) {
       </div>
       <p role="status">
         {status ||
-          "Only the message goes with you. Village doesn’t save or send it."}
+          "Only you decide who gets it. Village doesn’t save or send your message."}
       </p>
     </div>
   );
@@ -87,31 +92,39 @@ export default function AskSomeone({ slug }: { slug: string }) {
   );
 }
 
-export function AskSection() {
-  const { draft } = useVillage();
-  const [choice, setChoice] = useState("");
-  const selected = choice || draft.needs.at(-1) || "food";
+export function AskSection({
+  selected,
+  select,
+}: {
+  selected: string;
+  select: (slug: string) => void;
+}) {
   return (
-    <section className="family-invite" id="ask">
+    <section className="family-invite" aria-labelledby="ask-heading">
       <Container>
         <div className="family-invite-grid">
+          <div className="welcome-photo">
+            <Image
+              src={overTea}
+              alt=""
+              sizes="(min-width:1024px) 510px, 100vw"
+            />
+          </div>
           <div>
-            <p className="village-step-eyebrow">
-              For the people in your corner
+            <p id="ask" className="village-step-eyebrow scroll-mt-28">
+              Ask a friend
             </p>
-            <h2 className="font-heading text-h2">
-              “Let me know <br /> <em>how I can help.”</em>
+            <h2 id="ask-heading" className="font-heading text-h2">
+              “Let me know <br />
+              <em>how I can help.”</em>
             </h2>
-            <p className="text-text-body mt-4 mb-6 leading-relaxed max-w-md">
-              Sometimes the hardest part is knowing what to say back. Pick one
-              thing that would help and borrow our words.
+            <p className="text-text-body mt-3 mb-5 leading-relaxed">
+              Sometimes it’s hard to know what to say back. Borrow these words
+              and make them yours.
             </p>
             <label className="family-choice">
               I’d love help with
-              <select
-                value={selected}
-                onChange={(e) => setChoice(e.target.value)}
-              >
+              <select value={selected} onChange={(e) => select(e.target.value)}>
                 {services.map((service) => (
                   <option key={service.slug} value={service.slug}>
                     {service.title}
@@ -119,9 +132,7 @@ export function AskSection() {
                 ))}
               </select>
             </label>
-          </div>
-          <div onFocus={() => setChoice(selected)}>
-            <Message key={selected} slug={selected} />
+            <Message slug={selected} />
           </div>
         </div>
       </Container>

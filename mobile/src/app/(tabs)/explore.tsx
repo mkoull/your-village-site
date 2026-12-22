@@ -1,4 +1,4 @@
-import { matchesSupport } from "../../../../content/practical-help";
+import { matchesSupport, ideas } from "../../../../content/practical-help";
 import React, { useState } from "react";
 import { Text, TextInput, View, Pressable } from "react-native";
 import { router } from "expo-router";
@@ -18,9 +18,9 @@ export default function Explore() {
   );
   return (
     <Screen
-      eyebrow="FIND YOUR KIND OF SUPPORT"
+      eyebrow="MELBOURNE & ONLINE"
       title="Explore support"
-      subtitle="Search by what’s on your mind, or choose a category."
+      subtitle="Search for what you need. Open a category for service links and a message you can send a friend."
     >
       <View style={[s.row, s.input]}>
         <Icon name="search" />
@@ -30,7 +30,7 @@ export default function Explore() {
           placeholderTextColor={c.muted}
           value={query}
           onChangeText={setQuery}
-          style={{ flex: 1, color: c.ink, minHeight: 30 }}
+          style={{ flex: 1, fontSize: 16, color: c.ink, minHeight: 30 }}
           returnKeyType="search"
         />
       </View>
@@ -77,7 +77,7 @@ export default function Explore() {
                 <Icon name="arrow" size={19} />
               </View>
               <Text style={s.h2}>{service.title}</Text>
-              <Text style={s.body}>{service.tagline}</Text>
+              <Text style={s.body}>{ideas[service.slug].summary}</Text>
               <Text style={s.small}>
                 {providers
                   .filter((p) => p.serviceSlug === service.slug)

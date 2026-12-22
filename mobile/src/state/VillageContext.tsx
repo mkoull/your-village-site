@@ -39,7 +39,7 @@ type ContextValue = {
   tell: (text: string, undo?: () => void) => void;
   dismiss: () => void;
   retry: () => Promise<void>;
-  select: (slug: string, selected: boolean) => void;
+  select: (slug: string, selected: boolean, inline?: boolean) => void;
   progress: (slug: string, value: SupportProgress) => void;
   welcome: () => void;
   person: (label: string, category: string) => Promise<boolean>;
@@ -159,10 +159,14 @@ export function VillageProvider({ children }: { children: React.ReactNode }) {
     welcome: () => {
       void update((value) => ({ ...value, welcomed: true }));
     },
-    select: (slug, selected) => {
+    select: (slug, selected, inline) => {
       const previous = current.current.village.progress[slug];
       void update((value) => selectSupport(value, slug, selected, slugs)).then(
         (ok) => {
+          if (ok && inline && selected) {
+            setNotice(null);
+            return;
+          }
           if (ok)
             tell(
               selected

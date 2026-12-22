@@ -1,4 +1,5 @@
 @import "./family.css";
+@import "./welcome.css";
 /* Public website: clear actions, a calmer catalogue and one visual language. */
 .hero-primary-actions {
   display: flex;
@@ -224,53 +225,54 @@
   color: #44593c;
   margin-bottom: 4px;
 }
-.village-next-action {
+.saved-shortcuts {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 26px 30px;
-  margin: 0 0 36px;
-  border: 1px solid #e0d6b8;
-  border-radius: 22px;
-  background: linear-gradient(115deg, #fbf4df, #faf8f0);
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
 }
-.village-next-action .village-step-eyebrow {
-  margin-bottom: 8px;
-  color: #7a6840;
-}
-.village-next-action h2 {
-  font-size: 31px;
-  line-height: 1.15;
-  margin-bottom: 8px;
-}
-.village-next-action p:last-child {
-  max-width: 570px;
-  color: #6b6555;
-  font-size: 13px;
-  line-height: 1.8;
-}
-.village-next-action > :is(button, a) {
+.saved-shortcuts button {
   display: inline-flex;
+  gap: 8px;
   align-items: center;
-  justify-content: center;
-  gap: 12px;
-  flex-shrink: 0;
-  min-height: 46px;
-  padding: 10px 18px;
-  border: 1px solid #bca978;
-  border-radius: 99px;
-  color: #5c573d;
+  padding: 10px 15px;
+  color: #344f3b;
+  background: #e9eddf;
+  border-radius: 24px;
+  min-height: 44px;
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
 }
-.village-next-action > :is(button, a):hover {
-  background: #f4ebd2;
+.saved-shortcuts button:hover {
+  background: #dce5d2;
 }
-.village-next-action > :is(button, a):focus-visible {
-  outline: 2px solid #8a6c31;
-  outline-offset: 4px;
+.saved-shortcuts svg {
+  width: 18px;
+  height: 18px;
+}
+.village-saved-page .village-filter-tools {
+  margin-bottom: 16px;
+}
+.saved-planner-entry {
+  flex-shrink: 0;
+  max-width: 290px;
+}
+.saved-planner-entry > p {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #556151;
+  margin-top: 9px;
+}
+@media (max-width: 767px) {
+  .saved-planner-entry {
+    margin-top: 16px;
+  }
+}
+@media print {
+  .saved-planner-entry {
+    display: none;
+  }
 }
 .village-saved-page .village-plan-list {
   display: grid;
@@ -419,16 +421,6 @@
   .service-page-provider {
     padding: 23px;
   }
-  .village-next-action {
-    align-items: flex-start;
-    flex-direction: column;
-    padding: 23px;
-    gap: 18px;
-    margin-bottom: 28px;
-  }
-  .village-next-action h2 {
-    font-size: 28px;
-  }
   .village-saved-page .village-plan-item {
     padding: 20px;
   }
@@ -457,7 +449,8 @@
   }
 }
 @media print {
-  .village-next-action,
+  .saved-shortcuts,
+  .planner-entry,
   .village-empty-starts {
     display: none;
   }

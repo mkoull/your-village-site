@@ -70,36 +70,27 @@
   color: var(--color-text-muted);
   margin-top: 18px;
 }
-.mobile-product-figure {
-  margin: 0;
-  padding: 34px 24px 24px;
-  background:
-    radial-gradient(ellipse at 50% 55%, #dfd5ac85, transparent 70%), #eeeee5;
-  border-radius: 44px;
+.planner-scene .village-lights {
+  border-radius: 38px;
+  padding: 22px 16px 20px;
+  --village-orb-size: clamp(44px, 12vw, 52px);
+  max-width: 480px;
 }
-.mobile-product-frame {
-  background: #faf8f3;
-  border: 7px solid #fdfcf9;
-  border-radius: 36px;
-  max-width: 300px;
-  margin: 0 auto;
-  padding: 26px 20px 0;
-  box-shadow:
-    0 30px 70px #233f3020,
-    0 0 0 1px #5e705a20;
-  overflow: hidden;
+.planner-scene .village-light-map {
+  max-width: 360px;
+  margin-block: 14px;
 }
-.mobile-product-top {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  font: 23px var(--font-heading);
-  color: #385247;
-  margin-bottom: 26px;
+.planner-scene .family-button {
+  background: #fff3d8;
+  color: #293f31;
+  width: 100%;
+  max-width: 310px;
 }
-.mobile-product-mark {
-  width: 30px;
-  height: 30px;
+.planner-scene .family-button:hover {
+  background: #ffe2a2;
+}
+.planner-scene .planner-entry p {
+  color: #fff9e9;
 }
 .mobile-product-eyebrow {
   font-size: 10px;
@@ -107,100 +98,6 @@
   color: var(--color-text-sage);
   font-weight: 500;
   margin-bottom: 12px;
-}
-.mobile-product-title {
-  font: 36px/0.99 var(--font-heading);
-  letter-spacing: -0.03em;
-  color: #2f4438;
-  margin-bottom: 22px;
-}
-.mobile-product-next {
-  background: #e8ecdf;
-  padding: 15px 17px;
-  border: 1px solid #d9dfcd;
-  border-radius: 18px;
-}
-.mobile-product-next > span:first-child {
-  font-size: 8px;
-  letter-spacing: 0.12em;
-  color: #4c6050;
-}
-.mobile-product-next p {
-  font: 23px/1.15 var(--font-heading);
-  margin: 9px 0;
-  color: #324d3e;
-}
-.mobile-product-next-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 9px;
-  color: #5c6c57;
-}
-.mobile-product-circle {
-  width: 125px;
-  height: 125px;
-  border-radius: 50%;
-  background: #f1e3b6;
-  color: #385247;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  margin: 28px auto 20px;
-  box-shadow:
-    0 0 0 12px #eaeade,
-    0 0 0 13px #cfd8c3;
-}
-.mobile-product-centre {
-  width: 25px;
-  height: 25px;
-}
-.mobile-product-circle p {
-  font: 35px var(--font-heading);
-}
-.mobile-product-circle > span {
-  font-size: 9px;
-}
-.mobile-product-support {
-  display: flex;
-  justify-content: center;
-  gap: 22px;
-  margin-bottom: 25px;
-}
-.mobile-product-support > div {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-  font-size: 10px;
-  color: #3b5143;
-}
-.mobile-product-icon {
-  width: 40px;
-  height: 40px;
-  background: #ece3c2;
-  border-radius: 50%;
-  padding: 10px;
-}
-.mobile-product-icon svg {
-  width: 20px;
-  height: 20px;
-}
-.mobile-product-nav {
-  display: flex;
-  justify-content: space-between;
-  font-size: 9px;
-  border-top: 1px solid #dfdfd4;
-  padding: 15px 0 18px;
-  color: #566749;
-}
-.mobile-product-figure figcaption {
-  text-align: center;
-  font-size: 10px;
-  color: var(--color-text-muted);
-  margin-top: 21px;
-  line-height: 1.6;
 }
 .mobile-feature-section {
   padding: 88px 0 70px;
@@ -260,11 +157,6 @@
   .mobile-intro-lead {
     font-size: 16px;
   }
-  .mobile-product-figure {
-    max-width: 450px;
-    width: 100%;
-    justify-self: center;
-  }
   .mobile-feature-section {
     padding: 56px 0;
   }
@@ -291,9 +183,18 @@
 }
 
 @media (max-width: 480px) {
- .mobile-intro-hero, .mobile-privacy-card, .mobile-feature-grid {grid-template-columns:minmax(0,1fr)}
- .mobile-product-figure {padding:16px}
- .mobile-product-frame {padding-inline:12px}
- .mobile-product-support {gap:4px}
- .mobile-intro {padding-top:100px}
+  .mobile-intro-hero,
+  .mobile-privacy-card,
+  .mobile-feature-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .planner-scene .village-lights {
+    padding-inline: 9px;
+  }
+  .planner-scene .village-interaction-hint {
+    font-size: 11px;
+  }
+  .mobile-intro {
+    padding-top: 100px;
+  }
 }

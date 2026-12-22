@@ -3,10 +3,10 @@ import Link from "next/link";
 import Container from "@/components/ui/Container";
 import PlannerLink from "@/components/village/PlannerLink";
 import VillageMark from "@/components/ui/VillageMark";
-import { services } from "@/content/services";
+import VillageScene from "@/components/village/VillageScene";
 
 export const metadata: Metadata = {
-  title: "The Village mobile app",
+  title: "Your family planner",
   description:
     "A free family planner for your browser. Choose support, make a plan for this week and ask someone you know for help.",
 };
@@ -17,8 +17,8 @@ const features = [
     "Explore practical support, specialists and community. Save what feels useful without losing your place.",
   ],
   [
-    "Bring your people together",
-    "Make room for the support already in your life, alongside the services you want to explore.",
+    "Remember who can help",
+    "Keep a note of who can help with what. Adding someone to your plan won’t contact them.",
   ],
   [
     "Take one small step",
@@ -41,12 +41,13 @@ export default function MobileAppPage() {
               <em>this week.</em>
             </h1>
             <p className="mobile-intro-lead">
-              A dinner sorted, a friend to call, an hour to rest. Pick a step,
-              find a service or put a small request into words.
+              Choose what would help and turn it into a short list for the week.
+              Find a service, draft a message or pick one thing to do today.
             </p>
             <p className="mobile-intro-status">
-              Open it on your phone or computer. Your plan stays in this tab.
-              You can copy in your website choices and keep planning separately.
+              Choose a circle to save support, then copy your choices into the
+              planner. Your plan stays in this tab, separate from your website
+              list.
             </p>
             <div className="mobile-intro-actions">
               <PlannerLink />
@@ -55,70 +56,20 @@ export default function MobileAppPage() {
               </Link>
             </div>
             <p className="mobile-intro-note">
-              No sign-up or installation. App Store and Google Play releases are
-              still in development.
+              Free on your phone or computer. No account or download needed.
             </p>
           </div>
-          <figure className="mobile-product-figure">
-            <div
-              className="mobile-product-frame"
-              role="img"
-              aria-label="Example app view: a private village with Meals, Care and Connection saved, and a next step to explore meal delivery."
-            >
-              <div className="mobile-product-top">
-                <VillageMark className="mobile-product-mark" />
-                <span>your village</span>
-              </div>
-              <p className="mobile-product-eyebrow">A LITTLE MORE SUPPORTED</p>
-              <p className="mobile-product-title">
-                A little less
-                <br />
-                on your plate.
-              </p>
-              <div className="mobile-product-next">
-                <span>YOUR NEXT LITTLE STEP</span>
-                <p>Explore meal delivery</p>
-                <span className="mobile-product-next-foot">
-                  One useful thing. At your pace.{" "}
-                  <span aria-hidden="true">↗</span>
-                </span>
-              </div>
-              <div className="mobile-product-circle">
-                <VillageMark className="mobile-product-centre" />
-                <p>You</p>
-                <span>at the heart of it</span>
-              </div>
-              <div className="mobile-product-support">
-                {["food", "postpartum-carers", "community"].map((slug) => {
-                  const service = services.find((item) => item.slug === slug)!;
-                  return (
-                    <div key={slug}>
-                      <span
-                        className="mobile-product-icon"
-                        aria-hidden="true"
-                        dangerouslySetInnerHTML={{ __html: service.icon }}
-                      />
-                      <span>{service.shortTitle}</span>
-                    </div>
-                  );
-                })}
-              </div>
-              <div className="mobile-product-nav">
-                <span>My village</span>
-                <span>Explore</span>
-                <span>My plan</span>
-              </div>
-            </div>
-            <figcaption>Example of a village with three choices</figcaption>
-          </figure>
+          <div className="planner-scene">
+            <VillageScene planner />
+          </div>
         </div>
         <section
           id="inside-the-app"
           className="mobile-feature-section"
           aria-labelledby="mobile-features-heading"
         >
-          <p className="mobile-product-eyebrow">ROOM FOR REAL LIFE</p>
-          <h2 id="mobile-features-heading">Your support. Your pace.</h2>
+          <p className="mobile-product-eyebrow">INSIDE THE PLANNER</p>
+          <h2 id="mobile-features-heading">What you can do here</h2>
           <div className="mobile-feature-grid">
             {features.map(([title, body], index) => (
               <div className="mobile-feature" key={title}>
@@ -145,8 +96,8 @@ export default function MobileAppPage() {
               Settings.
             </p>
             <p className="mobile-intro-note">
-              Your website and phone villages are separate. Services handle
-              their own enquiries, bookings and payments.
+              App Store and Google Play releases are in development. Services
+              handle their own enquiries, bookings and payments.
             </p>
             <div className="mobile-intro-actions">
               <Link href="/mobile-app/privacy" className="mobile-text-link">

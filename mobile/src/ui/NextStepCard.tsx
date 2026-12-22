@@ -3,8 +3,9 @@ import { Pressable, Text, View } from "react-native";
 import { router } from "expo-router";
 import { useVillage, taskDate } from "../state/VillageContext";
 import { nextSteps } from "../domain/model";
-import { serviceFor } from "../domain/catalog";
+import { serviceFor, ideas } from "../domain/catalog";
 import { Button } from "./Elements";
+import { AskSomeone } from "./AskSomeone";
 import { Icon } from "./Icon";
 import { c, s } from "./theme";
 
@@ -16,33 +17,13 @@ export function NextStepCard() {
   if (!next)
     return (
       <View style={[s.card, { backgroundColor: c.sage }]}>
-        <View style={s.between}>
-          <Text style={s.eyebrow}>
-            {finished ? "A MOMENT TO EXHALE" : "FROM SAVED TO SUPPORTED"}
-          </Text>
-          <Icon name={finished ? "check" : "plan"} size={21} />
-        </View>
-        <Text style={s.h3}>
-          {finished
-            ? "Look at what you’ve made room for."
-            : "What would make this week easier?"}
-        </Text>
-        <Text style={s.body}>
-          {finished
-            ? `${finished} ${finished === 1 ? "small step done" : "small steps done"}. There’s no need to fill every space.`
-            : "A saved idea becomes useful with one small next step."}
-        </Text>
+        <Text style={s.h3}>You’re all caught up.</Text>
         <Button
-          title={finished ? "See my plan" : "Choose a small next step"}
+          title={`See completed steps · ${finished}`}
           secondary
-          icon="arrow"
+          icon="check"
           onPress={() =>
-            finished
-              ? router.push("/plan")
-              : router.push({
-                  pathname: "/step/new",
-                  params: { category: state.village.needs[0] },
-                })
+            router.push({ pathname: "/plan", params: { focus: "done" } })
           }
         />
       </View>
@@ -59,6 +40,20 @@ export function NextStepCard() {
           ? `Reminder · ${taskDate(next)}`
           : serviceFor(next.category)?.shortTitle}
       </Text>
+      {next.title === ideas[next.category].steps[1] ? (
+        <AskSomeone
+          key={next.id}
+          slug={next.category}
+          title="Draft a message"
+        />
+      ) : (
+        <Button
+          secondary
+          title={`See ${serviceFor(next.category)?.shortTitle.toLowerCase()} options`}
+          icon="arrow"
+          onPress={() => router.push(`/support/${next.category}`)}
+        />
+      )}
       <View style={[s.row, { flexWrap: "wrap" }]}>
         <View style={{ flexGrow: 1 }}>
           <Button
@@ -85,7 +80,9 @@ export function NextStepCard() {
       </View>
       <Pressable
         accessibilityRole="button"
-        onPress={() => router.push("/plan")}
+        onPress={() =>
+          router.push({ pathname: "/plan", params: { focus: "next" } })
+        }
         style={{ minHeight: 44, justifyContent: "center" }}
       >
         <Text style={s.link}>

@@ -1,31 +1,30 @@
 "use client";
 
 import Link from "next/link";
-import Button from "@/components/ui/Button";
 import { useVillage } from "@/components/village/VillageProvider";
 
 export default function HeroActions() {
   const { draft, ready } = useVillage();
-  const saved = ready && draft.needs.length > 0;
-
+  const count = ready ? draft.needs.length : 0;
   return (
     <div className="hero-reveal hero-reveal-4">
       <div className="hero-primary-actions">
-        <Button href={saved ? "/my-village" : "/get-started"}>
-          {saved ? "Open my village" : "Build my village"}
-          <span aria-hidden="true">→</span>
-        </Button>
-        <Link href="/services" className="hero-browse-link">
-          {saved ? "Find more support" : "Browse services"}
-        </Link>
+        <a className="family-button" href="#explore-support">
+          Find services <span aria-hidden="true">↓</span>
+        </a>
+        <a className="hero-browse-link" href="#ask">
+          Ask a friend
+        </a>
       </div>
       <p className="hero-action-note">
-        {saved
-          ? `${draft.needs.length} saved in My village.`
-          : "Free to use. No sign-up."}{" "}
-        <Link href="/mobile-app" className="underline underline-offset-4">
-          Try the planner
-        </Link>
+        {count ? (
+          <>
+            <Link href="/my-village">My village · {count} saved</Link>
+            <Link href="/mobile-app">Plan my week →</Link>
+          </>
+        ) : (
+          "Free to use. No sign-up needed."
+        )}
       </p>
     </div>
   );
