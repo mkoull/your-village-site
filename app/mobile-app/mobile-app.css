@@ -198,3 +198,18 @@
     padding-top: 100px;
   }
 }
+
+@media (max-width: 359px) {
+  .planner-scene .village-lights-title {
+    font-size: 21px;
+  }
+  .planner-scene .village-light-label {
+    font-size: 10px;
+  }
+  .planner-scene .village-light-node {
+    width: 28%;
+  }
+  .planner-scene .village-light-heart > span:last-child {
+    display: none;
+  }
+}

@@ -151,11 +151,14 @@ export default function Home() {
             </>
           ) : (
             <View style={[s.card, { padding: 0, overflow: "hidden", gap: 0 }]}>
-              <Image
-                source={require("../../../assets/over-tea.jpg")}
-                accessible={false}
-                style={{ width: "100%", aspectRatio: 2.05 }}
-              />
+              <View style={{ width: "100%", aspectRatio: 2.05 }}>
+                <Image
+                  source={require("../../../assets/over-tea.jpg")}
+                  accessible={false}
+                  resizeMode="cover"
+                  style={{ width: "100%", height: "100%" }}
+                />
+              </View>
               <View style={{ gap: 14, padding: 20 }}>
                 <Text role="heading" aria-level={2} style={s.h2}>
                   “Let me know how I can help.”
