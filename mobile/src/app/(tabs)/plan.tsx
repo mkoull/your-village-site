@@ -1,4 +1,6 @@
-import { AskSomeone } from "../../ui/AskSomeone";
+import { Week, RememberPlan, useToday } from "../../ui/Week";
+import { dayLabel, nextWeek, validDay, dayFrom } from "../../domain/week";
+import { AskSomeone, ReplyToOffer } from "../../ui/AskSomeone";
 import React, { useState } from "react";
 import { Platform, Text, View, Pressable } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
@@ -15,14 +17,32 @@ export default function Plan() {
     removeTask,
     remind,
     busy,
+    changeTask,
     task: addTask,
   } = useVillage();
-  const { focus } = useLocalSearchParams<{ focus?: string }>();
+  const today = useToday();
+  const { focus, date } = useLocalSearchParams<{
+    focus?: string;
+    date?: string;
+  }>();
+  const day =
+    validDay(date) &&
+    date >= today &&
+    date <= dayFrom(today, 13) &&
+    focus !== "done"
+      ? date
+      : undefined;
+  const [move, setMove] = useState<string | null>(null);
+  const moving = state.tasks.find((t) => t.id === move);
+  const choose = (date?: string) =>
+    router.setParams({ date: date ?? "", focus: "next" });
   const showDone = state.tasks.length > 0 && focus === "done";
   const setShowDone = (done: boolean) =>
-    router.setParams({ focus: done ? "done" : "next" });
+    router.setParams({ focus: done ? "done" : "next", date: "" });
   const [reminder, setReminder] = useState<string | null>(null);
-  const shown = showDone ? state.tasks.filter((t) => t.done) : nextSteps(state),
+  const shown = showDone
+      ? state.tasks.filter((t) => t.done).reverse()
+      : nextSteps(state).filter((t) => !day || t.day === day),
     pending = state.tasks.filter((t) => !t.done).length;
   const [selectedNeed, setSelectedNeed] = useState("");
   const choices = state.village.needs;
@@ -32,24 +52,21 @@ export default function Plan() {
   const [adding, setAdding] = useState(false);
   const allDone = state.tasks.length > 0 && pending === 0;
   return (
-    <Screen
-      eyebrow="ONE THING AT A TIME"
-      title="My plan"
-      subtitle={
-        Platform.OS === "web"
-          ? "Small steps for this week. Your plan stays in this browser tab."
-          : "Choose one small thing for this week. Set a reminder if it helps."
-      }
-    >
+    <Screen eyebrow="MY PLAN" title="My week">
+      <View style={{ marginTop: -20 }}>
+        <Week today={today} day={day} choose={choose} />
+      </View>
       {(!!state.tasks.length || !suggestion) && (
         <Button
-          title="Add a next step"
+          title={
+            day ? `Add a step · ${dayLabel(day, today)}` : "Add a next step"
+          }
           icon="plus"
           disabled={state.tasks.length >= 25}
           onPress={() =>
             router.push({
               pathname: "/step/new",
-              params: { category: suggestion },
+              params: { category: suggestion, day },
             })
           }
         />
@@ -64,7 +81,7 @@ export default function Plan() {
         <View style={s.wrap}>
           <Chip
             title={`Next steps · ${pending}`}
-            selected={!showDone}
+            selected={!showDone && !day}
             onPress={() => setShowDone(false)}
           />
           <Chip
@@ -93,7 +110,9 @@ export default function Plan() {
             </View>
           )}
           <Text style={s.body}>
-            Pick a step to add it to your plan. You can change it later.
+            {day
+              ? `Pick a step for ${dayLabel(day, today).toLowerCase()}.`
+              : "Pick a step to add it to your plan. You can give it a day later."}
           </Text>
           {ideas[suggestion].steps.map((title) => (
             <Pressable
@@ -110,7 +129,7 @@ export default function Plan() {
                 if (adding) return;
                 setAdding(true);
                 try {
-                  if (await addTask(title, suggestion)) setShowDone(false);
+                  if (await addTask(title, suggestion, day)) choose(day);
                 } finally {
                   setAdding(false);
                 }
@@ -129,10 +148,20 @@ export default function Plan() {
             onPress={() =>
               router.push({
                 pathname: "/step/new",
-                params: { category: suggestion },
+                params: { category: suggestion, day },
               })
             }
           />
+        </View>
+      ) : day && !shown.length ? (
+        <View style={[s.card, { backgroundColor: c.sage }]}>
+          <Text style={s.h3}>
+            Nothing planned for {dayLabel(day, today).toLowerCase()}.
+          </Text>
+          <Text style={s.body}>
+            Leave it open or add something that would make the day easier.
+          </Text>
+          <Button secondary title="Show all steps" onPress={() => choose()} />
         </View>
       ) : (
         shown.length === 0 && (
@@ -166,6 +195,21 @@ export default function Plan() {
       )}
       {shown.map((item) => (
         <View key={item.id} style={s.card}>
+          <View style={[s.between, { flexWrap: "wrap", gap: 4 }]}>
+            <Text style={s.eyebrow}>{dayLabel(item.day, today)}</Text>
+            {!item.done && (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={`Choose a day for ${item.title}`}
+                onPress={() => setMove(item.id)}
+                style={{ minHeight: 44, justifyContent: "center" }}
+              >
+                <Text style={s.link}>
+                  {item.day ? "Change day" : "Choose a day"}
+                </Text>
+              </Pressable>
+            )}
+          </View>
           <View style={s.row}>
             <Pressable
               accessibilityRole="checkbox"
@@ -227,19 +271,54 @@ export default function Plan() {
                 onPress={() => router.push(`/support/${item.category}`)}
               />
             ))}
+          {item.done && (
+            <Button
+              title={`Plan again · ${dayLabel(nextWeek(item.day, today), today)}`}
+              disabled={
+                adding ||
+                busy ||
+                state.tasks.length >= 25 ||
+                state.tasks.some(
+                  (other) =>
+                    !other.done &&
+                    other.title === item.title &&
+                    other.category === item.category &&
+                    other.day === nextWeek(item.day, today),
+                )
+              }
+              secondary
+              icon="plus"
+              onPress={async () => {
+                if (adding) return;
+                setAdding(true);
+                try {
+                  if (
+                    await addTask(
+                      item.title,
+                      item.category,
+                      nextWeek(item.day, today),
+                    )
+                  )
+                    setShowDone(false);
+                } finally {
+                  setAdding(false);
+                }
+              }}
+            />
+          )}
           {!!item.reminderAt && (
             <Text style={s.small}>Reminder time · {taskDate(item)}</Text>
           )}
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={`Edit step ${item.title}`}
-            onPress={() => router.push(`/step/${item.id}`)}
-            style={{ minHeight: 44, justifyContent: "center" }}
-          >
-            <Text style={s.link}>Edit step</Text>
-          </Pressable>
-          <View style={s.between}>
-            {!item.done && Platform.OS !== "web" ? (
+          <View style={[s.between, { flexWrap: "wrap", gap: 6 }]}>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`Edit step ${item.title}`}
+              onPress={() => router.push(`/step/${item.id}`)}
+              style={{ minHeight: 44, justifyContent: "center" }}
+            >
+              <Text style={s.link}>Edit step</Text>
+            </Pressable>
+            {!item.done && Platform.OS !== "web" && (
               <Pressable
                 disabled={busy}
                 accessibilityRole="button"
@@ -252,10 +331,6 @@ export default function Plan() {
                   {item.reminderAt ? "Change reminder" : "Remind me"}
                 </Text>
               </Pressable>
-            ) : (
-              <Text style={s.small}>
-                {item.done ? "A little less on your plate." : "Still to do"}
-              </Text>
             )}
             <Pressable
               disabled={busy}
@@ -276,10 +351,48 @@ export default function Plan() {
           </View>
         </View>
       ))}
+      <ReplyToOffer />
+      <RememberPlan />
       <Text style={s.small}>
         These are your own next steps. Village doesn’t send requests or book a
         service when you add or complete one.
       </Text>
+      <Sheet
+        open={!!moving}
+        title="When would suit you?"
+        onClose={() => setMove(null)}
+      >
+        {moving && (
+          <>
+            <Text style={s.h3}>{moving.title}</Text>
+            <Week
+              picker
+              today={today}
+              day={moving.day}
+              choose={async (value) => {
+                if (
+                  await changeTask(
+                    moving.id,
+                    moving.title,
+                    moving.category,
+                    value ?? null,
+                  )
+                ) {
+                  setMove(null);
+                  choose();
+                }
+              }}
+            />
+            {!!moving.reminderAt && (
+              <Text style={s.body}>
+                Your reminder stays at {taskDate(moving)}. You can change it
+                separately.
+              </Text>
+            )}
+            <Button secondary title="Close" onPress={() => setMove(null)} />
+          </>
+        )}
+      </Sheet>
       <Sheet
         open={!!reminder}
         title="A gentle nudge"

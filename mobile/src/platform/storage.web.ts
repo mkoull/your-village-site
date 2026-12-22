@@ -1,38 +1,37 @@
 import { PLANNER_IMPORT } from "../../../lib/village";
 import { slugs } from "../domain/catalog";
-import { encodePlan, readPlan, importChoices } from "../domain/browser";
-import { decodeState } from "../domain/model";
-
-const key = "village-planner-v1";
+import { createPlanStorage, rememberedKey } from "../domain/plan-storage";
+import type { MobileVillage } from "../domain/model";
+const plans = createPlanStorage(
+  () => sessionStorage,
+  () => localStorage,
+  slugs,
+  PLANNER_IMPORT,
+);
 export const persistence = {
   async read() {
-    let raw = null,
-      incoming = null;
-    try {
-      raw = sessionStorage.getItem(key);
-      incoming = sessionStorage.getItem(PLANNER_IMPORT);
-    } catch {
-      return null;
-    }
-    const saved = readPlan(raw, slugs);
-    const withChoices = importChoices(saved, incoming, slugs);
-    if (incoming) {
-      sessionStorage.setItem(key, encodePlan(withChoices));
-      sessionStorage.removeItem(PLANNER_IMPORT);
-    }
-    return JSON.stringify(withChoices);
+    return JSON.stringify(plans.read());
   },
   async write(raw: string) {
-    try {
-      sessionStorage.setItem(key, encodePlan(decodeState(raw, slugs)));
-    } catch {
-      throw new Error(
-        "This tab couldn’t keep your plan. Check browser storage.",
-      );
-    }
+    plans.updateRaw(raw);
   },
   async clear() {
-    sessionStorage.removeItem(PLANNER_IMPORT);
-    sessionStorage.removeItem(key);
+    plans.clear();
+  },
+};
+export const browserPlan = {
+  isRemembered: plans.isRemembered,
+  remember: (enabled: boolean, state: MobileVillage) =>
+    plans.remember(enabled, state),
+  subscribe: (refresh: () => void) => {
+    function sync(e: StorageEvent) {
+      if (
+        (e.key === rememberedKey || e.key === null) &&
+        e.storageArea === window.localStorage
+      )
+        refresh();
+    }
+    window.addEventListener("storage", sync);
+    return () => window.removeEventListener("storage", sync);
   },
 };

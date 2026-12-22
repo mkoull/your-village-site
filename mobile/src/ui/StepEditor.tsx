@@ -1,3 +1,4 @@
+import { Week, useToday } from "./Week";
 import React, { useState } from "react";
 import { Platform, Text, TextInput, View } from "react-native";
 import { router } from "expo-router";
@@ -9,14 +10,18 @@ import { c, s } from "./theme";
 
 export function StepEditor({
   task,
+  initialDay,
   initialCategory = "food",
   initialTitle = "",
 }: {
   task?: Task;
   initialCategory?: string;
   initialTitle?: string;
+  initialDay?: string;
 }) {
   const [category, setCategory] = useState(task?.category ?? initialCategory);
+  const today = useToday();
+  const [day, setDay] = useState(task?.day ?? initialDay);
   const web = Platform.OS === "web";
   const [title, setTitle] = useState(
     task?.title ?? (initialTitle || (web ? ideas[category].steps[0] : "")),
@@ -26,7 +31,10 @@ export function StepEditor({
   const { state, task: addTask, changeTask, busy } = useVillage();
   const full = !task && state.tasks.length >= 25;
   const unchanged =
-    !!task && title.trim() === task.title && category === task.category;
+    !!task &&
+    title.trim() === task.title &&
+    category === task.category &&
+    day === task.day;
   const back = () =>
     router.canGoBack() ? router.back() : router.replace("/plan");
   return (
@@ -78,6 +86,8 @@ export function StepEditor({
           />
         ))}
       </View>
+      <Text style={s.label}>When would suit you?</Text>
+      <Week today={today} day={day} choose={setDay} picker />
       {!!task?.reminderAt && (
         <View style={[s.card, { backgroundColor: c.sage }]}>
           <Text style={s.label}>Your reminder stays set</Text>
@@ -87,7 +97,7 @@ export function StepEditor({
       )}
       <Text style={s.small}>
         {web
-          ? "Choose a suggested step. It stays in this browser tab."
+          ? "Choose a suggested step. You can change the day later."
           : "Pick a suggestion or write your own. Leave contact and health details out."}
       </Text>
       {(full || error) && (
@@ -107,8 +117,8 @@ export function StepEditor({
           setSaving(true);
           setError("");
           const save = task
-            ? changeTask(task.id, title, category)
-            : addTask(title, category);
+            ? changeTask(task.id, title, category, day ?? null)
+            : addTask(title, category, day);
           void save.then((ok) => {
             setSaving(false);
             if (ok) {
@@ -116,7 +126,7 @@ export function StepEditor({
               else
                 router.replace({
                   pathname: "/plan",
-                  params: { focus: "next" },
+                  params: { focus: "next", date: "" },
                 });
             } else setError("This step couldn’t be updated. Please try again.");
           });

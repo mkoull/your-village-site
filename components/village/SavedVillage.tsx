@@ -133,8 +133,8 @@ export default function SavedVillage() {
             <div className="saved-planner-entry">
               <PlannerLink />
               <p>
-                Choose a step for this week. Your plan stays separate in this
-                tab.
+                Choose a day or leave it open. Your plan stays separate from
+                this list.
               </p>
             </div>
           )}

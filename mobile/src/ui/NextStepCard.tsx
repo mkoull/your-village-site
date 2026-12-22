@@ -1,3 +1,5 @@
+import { dayLabel } from "../domain/week";
+import { useToday } from "./Week";
 import React from "react";
 import { Pressable, Text, View } from "react-native";
 import { router } from "expo-router";
@@ -11,8 +13,9 @@ import { c, s } from "./theme";
 
 export function NextStepCard() {
   const { state, complete, busy } = useVillage();
+  const today = useToday();
   const pending = nextSteps(state);
-  const next = pending[0];
+  const next = pending.find((step) => step.day === today) ?? pending[0];
   const finished = state.tasks.filter((task) => task.done).length;
   if (!next)
     return (
@@ -31,7 +34,11 @@ export function NextStepCard() {
   return (
     <View style={[s.card, { backgroundColor: c.sage }]}>
       <View style={s.between}>
-        <Text style={s.eyebrow}>PICK UP WHERE YOU LEFT OFF</Text>
+        <Text style={s.eyebrow}>
+          {next.day
+            ? dayLabel(next.day, today) + " · My week"
+            : "Next in my plan"}
+        </Text>
         <Icon name={next.reminderAt ? "bell" : "plan"} size={20} />
       </View>
       <Text style={s.h3}>{next.title}</Text>
@@ -81,12 +88,15 @@ export function NextStepCard() {
       <Pressable
         accessibilityRole="button"
         onPress={() =>
-          router.push({ pathname: "/plan", params: { focus: "next" } })
+          router.push({
+            pathname: "/plan",
+            params: { focus: "next", date: "" },
+          })
         }
         style={{ minHeight: 44, justifyContent: "center" }}
       >
         <Text style={s.link}>
-          View my plan · {pending.length}{" "}
+          My week · {pending.length}{" "}
           {pending.length === 1 ? "next step" : "next steps"}
         </Text>
       </Pressable>

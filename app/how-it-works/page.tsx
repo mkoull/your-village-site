@@ -25,7 +25,7 @@ const content = {
     ],
     [
       "04 · Make a plan for this week",
-      "In My village, choose Copy choices to my plan. The planner adds your choices to any you already have there. Pick a small step and tick it off when it’s done. The plan stays separate from your shortlist in this tab. Closing the tab can clear it.",
+      "In My village, choose Copy choices to my plan. The planner adds your choices to any you already have there. Pick a day, tick off a step, or repeat one that worked. Your plan is separate from your website shortlist. Closing the tab can clear it unless you choose Remember my plan on a private device.",
     ],
   ],
 };

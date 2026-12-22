@@ -1,3 +1,4 @@
+import { validDay, plannedTime } from "./week.ts";
 import {
   emptyVillage,
   setVillageNeed,
@@ -16,6 +17,7 @@ export type Task = {
   title: string;
   category: string;
   done: boolean;
+  day?: string;
   reminderAt?: number;
   notificationId?: string;
 };
@@ -98,6 +100,7 @@ export function decodeState(
         title,
         category: task.category,
         done: task.done === true,
+        ...(validDay(task.day) ? { day: task.day } : {}),
         ...(reminderValid
           ? { reminderAt: task.reminderAt, notificationId: task.notificationId }
           : {}),
@@ -140,7 +143,7 @@ export function progressSupport(
 }
 export function addTask(
   state: MobileVillage,
-  task: Pick<Task, "id" | "title" | "category">,
+  task: Pick<Task, "id" | "title" | "category" | "day">,
   slugs: readonly string[],
 ) {
   if (state.tasks.length >= 25)
@@ -148,6 +151,8 @@ export function addTask(
       "Your plan has 25 steps. Remove a finished step to make room.",
     );
   const title = clean(task.title, 96);
+  if (task.day !== undefined && !validDay(task.day))
+    throw new Error("Choose a valid day.");
   if (!title || !idIsValid(task.id) || !slugs.includes(task.category))
     throw new Error("Choose a kind of support and add a short next step.");
   if (state.tasks.some((t) => t.id === task.id)) return state;
@@ -193,7 +198,9 @@ export function editTask(
   title: string,
   category: string,
   slugs: readonly string[],
+  day?: string | null,
 ) {
+  if (day != null && !validDay(day)) throw new Error("Choose a valid day.");
   const value = clean(title, 96);
   if (!value || !slugs.includes(category))
     throw new Error("Choose a kind of support and add a short next step.");
@@ -203,7 +210,14 @@ export function editTask(
   return {
     ...state,
     tasks: state.tasks.map((task) =>
-      task.id === id ? { ...task, title: value, category } : task,
+      task.id === id
+        ? {
+            ...task,
+            title: value,
+            category,
+            ...(day === undefined ? {} : { day: day ?? undefined }),
+          }
+        : task,
     ),
   };
 }
@@ -211,14 +225,20 @@ export function nextSteps(state: MobileVillage) {
   // Scheduled steps come first, soonest first. Unscheduled steps keep their order.
   return state.tasks
     .filter((task) => !task.done)
-    .sort((a, b) => (a.reminderAt ?? Infinity) - (b.reminderAt ?? Infinity));
+    .sort((a, b) => plannedTime(a) - plannedTime(b));
 }
 export function finishTask(state: MobileVillage, id: string, done: boolean) {
   return {
     ...state,
     tasks: state.tasks.map((task) =>
       task.id === id
-        ? { id: task.id, title: task.title, category: task.category, done }
+        ? {
+            id: task.id,
+            title: task.title,
+            category: task.category,
+            ...(task.day ? { day: task.day } : {}),
+            done,
+          }
         : task,
     ),
   };
@@ -238,6 +258,7 @@ export function reconcileReminders(
       title: task.title,
       category: task.category,
       done: task.done,
+      ...(task.day ? { day: task.day } : {}),
     };
   });
   return changed ? { ...state, tasks } : state;

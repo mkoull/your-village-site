@@ -1,3 +1,4 @@
+import { RememberPlan } from "../../ui/Week";
 import React, { useState } from "react";
 import { Text, View, Platform, Share } from "react-native";
 import { useVillage } from "../../state/VillageContext";
@@ -7,7 +8,7 @@ import { Button, Screen, Sheet, openWebsite } from "../../ui/Elements";
 import { Mark } from "../../ui/Icon";
 import { c, s } from "../../ui/theme";
 export default function Settings() {
-  const { state, clear, busy, tell } = useVillage();
+  const { state, clear, busy, tell, remembered } = useVillage();
   const [confirmClear, setConfirmClear] = useState(false),
     [sharing, setSharing] = useState(false),
     [shareError, setShareError] = useState(""),
@@ -38,14 +39,17 @@ export default function Settings() {
         <Mark size={44} />
         <Text role="heading" aria-level={2} style={s.h2}>
           {Platform.OS === "web"
-            ? "A plan for this tab."
+            ? remembered
+              ? "A plan to come back to."
+              : "A plan for this tab."
             : "A village, just for this device."}
         </Text>
         <Text style={s.body}>
           {Platform.OS === "web"
-            ? "Your choices, support roles and suggested steps stay in this tab, even on refresh. Closing it can clear them. Your website shortlist is separate."
+            ? "Your choices, support roles, steps and dates stay in this browser. Your website shortlist is separate. Message drafts are never saved."
             : "Your choices, support labels and next steps are saved securely on this device. There’s no account, cloud sync or automatic sharing in this version."}
         </Text>
+        <RememberPlan />
         {Platform.OS !== "web" && (
           <Text style={s.small}>
             Keep a copy of anything important. Changing phones won’t bring this
@@ -196,7 +200,7 @@ export default function Settings() {
       >
         <Text style={s.body}>
           {Platform.OS === "web"
-            ? "This clears the plan in this tab. It leaves your website shortlist alone. It can’t be undone."
+            ? "This clears your planner, including any copy remembered in this browser. Your website shortlist stays separate. This can’t be undone."
             : "This removes saved support, labels and steps on this device and cancels reminders. It can’t be undone."}
         </Text>
         {!!clearError && (

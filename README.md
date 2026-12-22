@@ -6,7 +6,7 @@ The current website is a service-discovery and enquiry foundation. It does not y
 
 ## Family planner
 
-The public /planner route serves the Expo web export in the same tab. The link from My village copies only category and progress choices. Browser plans use their own session key, with preset roles and steps, and never store a message. Closing the tab can lose the plan. Phone builds use the native store and do not sync. Run `npm run build:planner` before local website development and again after editing the planner. The production build installs mobile dependencies when needed and exports the planner before Next.js. See [the mobile runbook](mobile/README.md).
+The public /planner route serves the Expo web export in the same tab. The link from My village copies only category and progress choices. Browser plans use their own session key with preset roles, steps, calendar days and completion status. Closing the tab can lose the plan. An independent Remember my plan checkbox opts into local browser storage. Reply drafts are never persisted. Phone builds use the native store and do not sync. Run `npm run build:planner` before local website development and again after editing the planner. The production build installs mobile dependencies when needed and exports the planner before Next.js. See [the mobile runbook](mobile/README.md).
 
 ## Development
 

@@ -1,25 +1,14 @@
 import React, { useState } from "react";
-import { Platform, Share, Text, TextInput } from "react-native";
+import { Platform, Share, Text, TextInput, View } from "react-native";
 import { ideas, serviceFor } from "../domain/catalog";
-import { Sheet, Button } from "./Elements";
-import { s } from "./theme";
+import { favours, offerMessage } from "../domain/offer";
+import { Sheet, Button, Chip } from "./Elements";
+import { s, c } from "./theme";
 
-export function AskSomeone({
-  slug,
-  title = "Ask someone I know",
-}: {
-  slug: string;
-  title?: string;
-}) {
-  const [open, setOpen] = useState(false);
-  const [message, setMessage] = useState(ideas[slug]?.ask ?? "");
+function MessageEditor({ initial }: { initial: string }) {
+  const [message, setMessage] = useState(initial);
   const [note, setNote] = useState("");
   const copy = Platform.OS === "web" && !navigator.share;
-  function close() {
-    setOpen(false);
-    setNote("");
-    setMessage(ideas[slug].ask);
-  }
   async function share(clipboard: boolean = copy) {
     try {
       if (clipboard) {
@@ -33,6 +22,67 @@ export function AskSomeone({
         setNote("Select the text above and copy it into a message.");
     }
   }
+
+  return (
+    <>
+      {" "}
+      <Text style={s.body}>
+        Make it sound like you. Only this text goes into your message. You
+        choose who gets it.
+      </Text>
+      <TextInput
+        accessibilityLabel="Your message"
+        multiline
+        value={message}
+        onChangeText={(value) => {
+          setMessage(value);
+          setNote("");
+        }}
+        style={[
+          s.input,
+          { minHeight: 156, lineHeight: 23, textAlignVertical: "top" },
+        ]}
+        maxLength={600}
+        autoComplete="off"
+      />
+      <Button
+        title={copy ? "Copy message" : "Choose how to share"}
+        disabled={!message.trim()}
+        onPress={() => {
+          void share();
+        }}
+        icon="share"
+      />
+      {Platform.OS === "web" && !copy && (
+        <Button
+          title="Copy message"
+          secondary
+          disabled={!message.trim()}
+          onPress={() => {
+            void share(true);
+          }}
+        />
+      )}
+      {note && (
+        <Text accessibilityLiveRegion="polite" style={s.body}>
+          {note}
+        </Text>
+      )}
+      <Text style={s.small}>
+        Closing this draft clears your edits. Village doesn’t send or save it.
+      </Text>
+    </>
+  );
+}
+
+export function AskSomeone({
+  slug,
+  title = "Ask someone I know",
+}: {
+  slug: string;
+  title?: string;
+}) {
+  const [open, setOpen] = useState(false);
   return (
     <>
       <Button
@@ -44,53 +94,93 @@ export function AskSomeone({
       <Sheet
         open={open}
         title={`Ask for help · ${serviceFor(slug)?.shortTitle}`}
-        onClose={close}
+        onClose={() => setOpen(false)}
       >
-        <Text style={s.body}>
-          Make it sound like you. Only this text goes into your message. You
-          choose who gets it.
-        </Text>
-        <TextInput
-          accessibilityLabel="Your message"
-          multiline
-          value={message}
-          onChangeText={(value) => {
-            setMessage(value);
-            setNote("");
-          }}
-          style={[
-            s.input,
-            { minHeight: 156, lineHeight: 23, textAlignVertical: "top" },
-          ]}
-          maxLength={600}
-          autoComplete="off"
-        />
-        <Button
-          title={copy ? "Copy message" : "Choose how to share"}
-          disabled={!message.trim()}
-          onPress={() => {
-            void share();
-          }}
-          icon="share"
-        />
-        {Platform.OS === "web" && !copy && (
-          <Button
-            title="Copy message"
-            secondary
-            disabled={!message.trim()}
-            onPress={() => {
-              void share(true);
-            }}
-          />
-        )}
-        {note && (
-          <Text accessibilityLiveRegion="polite" style={s.body}>
-            {note}
-          </Text>
-        )}
-        <Text style={s.small}>
-          Closing this draft clears your edits. Village doesn’t send or save it.
-        </Text>
+        {open && <MessageEditor key={slug} initial={ideas[slug].ask} />}
+      </Sheet>
+    </>
+  );
+}
+
+export function ReplyToOffer() {
+  const [open, setOpen] = useState(false);
+  const [picks, setPicks] = useState<string[]>([]);
+  const [preview, setPreview] = useState(false);
+  function close() {
+    setOpen(false);
+    setPreview(false);
+    setPicks([]);
+  }
+  return (
+    <>
+      <Button
+        secondary
+        title="Reply to an offer of help"
+        icon="share"
+        onPress={() => setOpen(true)}
+      />
+      <Sheet
+        open={open}
+        onClose={close}
+        title={preview ? "Your reply" : "What could they do?"}
+      >
+        {open &&
+          (preview ? (
+            <>
+              <MessageEditor initial={offerMessage(picks)} />
+              <Button
+                title="Start a new reply"
+                secondary
+                onPress={() => {
+                  setPicks([]);
+                  setPreview(false);
+                }}
+              />
+            </>
+          ) : (
+            <>
+              <Text style={s.body}>
+                Choose up to three things. We’ll put them into one text so your
+                friend can choose what suits them. Nothing else from your plan
+                is included.
+              </Text>
+              <View style={s.wrap}>
+                {favours.map(({ slug, label }) => {
+                  const selected = picks.includes(slug);
+                  return (
+                    <Chip
+                      key={slug}
+                      title={label}
+                      selected={selected}
+                      onPress={() =>
+                        setPicks((prev) =>
+                          prev.includes(slug)
+                            ? prev.filter((s) => s !== slug)
+                            : prev.length < 3
+                              ? [...prev, slug]
+                              : prev,
+                        )
+                      }
+                    />
+                  );
+                })}
+              </View>
+              <Text
+                accessibilityLiveRegion="polite"
+                style={[s.small, { color: c.forest }]}
+              >
+                {picks.length === 3
+                  ? "Three selected. Tap one to swap it."
+                  : `${picks.length} of 3 selected`}
+              </Text>
+              <Button
+                title="Preview my reply"
+                disabled={!picks.length}
+                icon="arrow"
+                onPress={() => setPreview(true)}
+              />
+            </>
+          ))}
       </Sheet>
     </>
   );

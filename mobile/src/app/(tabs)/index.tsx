@@ -19,12 +19,13 @@ import {
 import { supportProgressOptions } from "../../domain/model";
 import { Brand, Button, Chip, Screen, Sheet } from "../../ui/Elements";
 import { VillageScene } from "../../ui/VillageScene";
-import { AskSomeone } from "../../ui/AskSomeone";
+import { ReplyToOffer } from "../../ui/AskSomeone";
 import { NextStepCard } from "../../ui/NextStepCard";
 import { Icon } from "../../ui/Icon";
 import { c, f, s } from "../../ui/theme";
 export default function Home() {
-  const { state, person, changePerson, removePerson } = useVillage();
+  const { state, person, changePerson, removePerson, remembered } =
+    useVillage();
   const [adding, setAdding] = useState(false),
     [label, setLabel] = useState(""),
     [category, setCategory] = useState("food"),
@@ -36,7 +37,13 @@ export default function Home() {
   const wide = width >= 880 && fontScale <= 1.15;
   const recent = state.village.needs.at(-1);
   const [returning] = useState(
-    () => !!(state.tasks.length || state.people.length || state.welcomed),
+    () =>
+      !!(
+        state.tasks.length ||
+        state.people.length ||
+        state.welcomed ||
+        remembered
+      ),
   );
   const closeEditor = () => {
     if (!saving) setAdding(false);
@@ -83,10 +90,11 @@ export default function Home() {
                 : "Find a service, ask a friend or plan one thing for this week."}
             </Text>
           </View>
+          {!wide && state.tasks.length > 0 && <NextStepCard />}
           <VillageScene />
         </View>
         <View style={[{ gap: 18 }, wide && { flex: 1, paddingTop: 4 }]}>
-          {!!state.tasks.length && <NextStepCard />}
+          {wide && state.tasks.length > 0 && <NextStepCard />}
           {recent ? (
             <>
               <View style={[s.between, { flexWrap: "wrap", gap: 4 }]}>
@@ -141,6 +149,7 @@ export default function Home() {
                   </Pressable>
                 );
               })}
+              <ReplyToOffer />
               {!state.tasks.length && (
                 <Button
                   title="Choose a step for this week"
@@ -167,13 +176,7 @@ export default function Home() {
                   If someone’s offered, here are a few ways to take them up on
                   it. You can change every word.
                 </Text>
-                {["food", "sleep", "counselling"].map((slug) => (
-                  <AskSomeone
-                    key={slug}
-                    slug={slug}
-                    title={ideas[slug].request}
-                  />
-                ))}
+                <ReplyToOffer />
               </View>
             </View>
           )}
@@ -245,7 +248,9 @@ export default function Home() {
       )}
       <Text style={s.small}>
         {Platform.OS === "web"
-          ? "Your plan stays in this browser tab only. Closing the tab can clear it."
+          ? remembered
+            ? "Your plan is remembered in this browser. Change this in Settings."
+            : "Your plan stays in this tab. You can choose to remember it in Settings."
           : "Your village is private to this device. No account or cloud sync is needed."}
       </Text>
       <Sheet
