@@ -31,15 +31,16 @@ export function createPlanStorage(
     } catch {
       /* In private browsing the planner can still be used in memory. */
     }
-    const saved = readPlan(device ?? raw, slugs);
+    // A different tab may have opted in while this tab had its own private plan.
+    // Never replace that work, or import it into the shared copy implicitly.
+    remembered = raw === null && device !== null;
+    last = remembered ? device : null;
+    const saved = readPlan(raw ?? device, slugs);
     const plan = importChoices(saved, incoming, slugs);
-    remembered = device !== null;
-    last = device;
     if (incoming) {
       write(plan);
       session().removeItem(importKey);
     }
-    if (remembered && raw !== null) session().removeItem(planKey);
     return plan;
   }
   function write(state: MobileVillage) {
@@ -77,7 +78,11 @@ export function createPlanStorage(
   function clear() {
     session().removeItem(importKey);
     session().removeItem(planKey);
-    if (remembered || readLocal() !== null) local().removeItem(rememberedKey);
+    if (remembered) {
+      if (local().getItem(rememberedKey) !== last)
+        throw new Error("The saved plan changed in another tab.");
+      local().removeItem(rememberedKey);
+    }
     last = null;
     remembered = false;
   }

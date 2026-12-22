@@ -24,7 +24,7 @@ export default function AppPrivacyPage() {
         ],
         [
           "Sharing is your choice",
-          "Before sharing, the app shows exactly what will be included: selected kinds of support and the progress you recorded. Existing-support labels and next-step titles are left out. You choose the receiving app or person in your phone’s sharing options. A copy you send is then handled by that recipient and service; clearing Village cannot recall it.",
+          "The summary in Settings shows your selected kinds of support and their progress. It leaves out support labels and next steps. When you draft a request or reply, only the text you review goes to the sharing app. You choose the receiving app or person in your phone’s sharing options. A copy you send is then handled by that recipient and service; clearing Village cannot recall it.",
         ],
         [
           "Websites you open",
@@ -36,7 +36,7 @@ export default function AppPrivacyPage() {
         ],
         [
           "Changing phones and browser previews",
-          "There is no cloud backup, transfer or account recovery in this version. Keep a separate copy of anything important. The browser planner stores categories, progress, predefined support roles, step choices, dates, completion status and random entry IDs in tab storage by default. If you tick Remember my plan, this browser keeps that information in local storage across visits. Anyone using the same browser can see the plan. Untick to remove the remembered copy and keep the plan only in this tab. It can import a copy of your website categories and progress when you choose. They don’t sync. Closing the tab may remove a tab-only plan. Clear my village in Settings removes the planner copy only. Browser plans have no phone reminders. Draft messages and the favours you select for a reply stay in memory until closed. Only their text goes to the clipboard or sharing app you choose.",
+          "There is no cloud backup, transfer or account recovery in this version. Keep a separate copy of anything important. The browser planner stores categories, progress, predefined support roles, step choices, dates, completion status and random entry IDs in tab storage by default. If you tick Remember my plan, this browser keeps that information in local storage across visits. Anyone using the same browser can see the plan. Untick to remove the remembered copy and keep the plan only in this tab. It can import a copy of your website categories and progress when you choose. They don’t sync. Closing the tab may remove a tab-only plan. A Home Screen shortcut may open in separate storage, with its own choice about remembering. Clear my village in Settings removes the planner copy only. Browser plans have no phone reminders. Draft messages and the favours you select for a reply stay in memory until closed. Only their text goes to the clipboard or sharing app you choose.",
         ],
         [
           "Questions and changes",

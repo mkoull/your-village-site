@@ -55,11 +55,13 @@ export function Button({
 export function Chip({
   title,
   selected = false,
+  disabled = false,
   onPress,
   label,
 }: {
   title: string;
   selected?: boolean;
+  disabled?: boolean;
   onPress: () => void;
   label?: string;
 }) {
@@ -68,10 +70,13 @@ export function Chip({
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={label || title}
-      accessibilityState={{ selected }}
+      accessibilityState={{ selected, disabled }}
+      disabled={disabled}
+      aria-disabled={disabled}
       aria-pressed={selected}
       style={({ pressed }) => [
         styles.chip,
+        disabled && { opacity: 0.55 },
         selected && { backgroundColor: c.forest, borderColor: c.forest },
         pressed && { opacity: 0.75 },
       ]}

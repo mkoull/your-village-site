@@ -1,5 +1,6 @@
 {
   "extends": "expo/tsconfig.base",
+  "include": ["src/**/*", "*.ts", "*.tsx", ".expo/types/**/*.ts", "scripts/**/*", "tests/**/*"],
   "compilerOptions": {
     "strict": true,
     "allowImportingTsExtensions": true

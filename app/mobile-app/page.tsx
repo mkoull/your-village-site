@@ -55,7 +55,8 @@ export default function MobileAppPage() {
               </Link>
             </div>
             <p className="mobile-intro-note">
-              Free on your phone or computer. No account or download needed.
+              No account needed. For a Home Screen shortcut, open the planner
+              and go to Settings.
             </p>
           </div>
           <div className="planner-scene">

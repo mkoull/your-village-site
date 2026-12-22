@@ -195,3 +195,36 @@ test("reply preview is limited to chosen favours and never includes private plan
 test("finishing a task early never suggests repeating on its original day", () => {
   assert.equal(nextWeek("2026-12-25", "2026-12-22"), "2027-01-01");
 });
+
+test("opting in elsewhere cannot overwrite, expose or delete a separate tab plan", () => {
+  const tab = storage(),
+    device = storage();
+  const first = open(tab, device);
+  first.read();
+  first.write(plan());
+  const other = open(storage(), device);
+  other.read();
+  const shared = finishTask(plan(), "meal", true);
+  other.remember(true, shared);
+  assert.deepEqual(first.read(), plan());
+  assert.equal(first.isRemembered(), false);
+  assert.throws(() => first.remember(true, plan()));
+  first.clear();
+  assert.equal(tab.getItem(planKey), null);
+  assert.deepEqual(other.read(), shared);
+});
+test("a broken remembered copy can be explicitly cleared without touching a private tab", () => {
+  const device = storage();
+  device.setItem(rememberedKey, "broken");
+  const first = open(storage(), device);
+  assert.throws(() => first.read());
+  first.clear();
+  assert.equal(device.getItem(rememberedKey), null);
+});
+test("a reply includes at most three actions in one short editable question", () => {
+  const reply = offerMessage(["food", "cleaning", "sleep", "community"]);
+  assert.match(reply, /dinner, come over.* or give me a hand/);
+  assert.doesNotMatch(reply, /walk/);
+  assert.doesNotMatch(offerMessage(["food"]), / or /);
+  assert.ok(reply.length < 240);
+});

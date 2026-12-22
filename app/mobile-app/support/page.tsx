@@ -16,7 +16,7 @@ export default function AppSupportPage() {
       sections={[
         [
           "Getting the app",
-          "Village is not yet available in the App Store or Google Play. Choose Open the planner on the app page to use it in your phone or computer browser today.",
+          "Open the planner on your phone or computer. In the planner, choose Settings, then How to add to Home Screen. The shortcut may open with its own storage. Open it before you start your plan and choose Remember my plan there if the device is private. You’ll need an internet connection. App Store and Google Play releases are still in development.",
         ],
         [
           "Finding and saving support",
@@ -28,7 +28,7 @@ export default function AppSupportPage() {
         ],
         [
           "Where your village is saved",
-          "The installed phone app saves on that device. It does not sync with this website or another phone. The browser planner keeps preset choices and steps in this tab through a refresh. Closing the tab may clear them. To return on a private device, tick Remember my plan in Settings. Untick it to remove the browser copy. Copy choices adds your website selections once and preserves existing planner progress. If a save fails, keep the app open and use Retry; unsaved changes may disappear when you close it. If a saved copy cannot open, unlock the phone and try again before choosing Start fresh, which removes that copy.",
+          "The native app saves on that device. It does not sync with this website or another phone. The browser planner keeps preset choices and steps in this tab through a refresh. Closing the tab may clear them. To return on a private device, tick Remember my plan in Settings. Untick it to remove the browser copy. Copy choices adds your website selections once and preserves existing planner progress. If a save fails, keep the app open and use Retry; unsaved changes may disappear when you close it. If a saved copy cannot open, unlock the phone and try again before choosing Start fresh, which removes that copy.",
         ],
         [
           "Sharing and clearing",
@@ -40,7 +40,7 @@ export default function AppSupportPage() {
         ],
       ]}
       sectionLinks={[
-        { label: "Start on the website", href: "/get-started" },
+        { label: "Open the planner", href: "/planner" },
         { label: "Explore services", href: "/services" },
         null,
         { label: "App privacy", href: "/mobile-app/privacy" },

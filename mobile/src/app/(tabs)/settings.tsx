@@ -50,6 +50,7 @@ export default function Settings() {
             : "Your choices, support labels and next steps are saved securely on this device. There’s no account, cloud sync or automatic sharing in this version."}
         </Text>
         <RememberPlan />
+        {Platform.OS === "web" && <HomeScreenHelp />}
         {Platform.OS !== "web" && (
           <Text style={s.small}>
             Keep a copy of anything important. Changing phones won’t bring this
@@ -200,7 +201,7 @@ export default function Settings() {
       >
         <Text style={s.body}>
           {Platform.OS === "web"
-            ? "This clears your planner, including any copy remembered in this browser. Your website shortlist stays separate. This can’t be undone."
+            ? "This clears the current plan. If remembered, it also clears this plan from other tabs. Your website shortlist stays separate. This can’t be undone."
             : "This removes saved support, labels and steps on this device and cancels reminders. It can’t be undone."}
         </Text>
         {!!clearError && (
@@ -237,5 +238,57 @@ export default function Settings() {
         />
       </Sheet>
     </Screen>
+  );
+}
+
+function HomeScreenHelp() {
+  const [open, setOpen] = useState(false);
+  if (
+    typeof window === "undefined" ||
+    window.matchMedia?.("(display-mode: standalone)").matches ||
+    (navigator as Navigator & { standalone?: boolean }).standalone
+  )
+    return null;
+  return (
+    <>
+      <Button
+        title="How to add to Home Screen"
+        secondary
+        onPress={() => setOpen(true)}
+      />
+      <Sheet
+        title="Keep Village handy"
+        open={open}
+        onClose={() => setOpen(false)}
+      >
+        <Text style={s.body}>
+          Add a shortcut to open your planner in one tap. You’ll still need an
+          internet connection.
+        </Text>
+        <View style={{ gap: 6 }}>
+          <Text style={s.label}>iPhone · Safari</Text>
+          <Text style={s.body}>
+            Tap Share, then Add to Home Screen. If you see Open as Web App, turn
+            it on. Tap Add.
+          </Text>
+        </View>
+        <View style={{ gap: 6 }}>
+          <Text style={s.label}>Android · Chrome</Text>
+          <Text style={s.body}>
+            Open the three-dot menu. Choose Install and create shortcut or Add
+            to Home screen, then follow the prompts.
+          </Text>
+        </View>
+        <View style={[s.card, { backgroundColor: c.sage }]}>
+          <Text style={s.label}>Open the shortcut first</Text>
+          <Text style={s.body}>
+            It may open with a separate, empty plan. Your current plan stays
+            here. On a private device, tick Remember my plan inside the shortcut
+            to keep your new plan between visits.
+          </Text>
+        </View>
+        <Button title="Got it" onPress={() => setOpen(false)} />
+      </Sheet>
+    </>
   );
 }
