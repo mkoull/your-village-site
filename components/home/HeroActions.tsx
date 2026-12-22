@@ -23,7 +23,7 @@ export default function HeroActions() {
             <Link href="/mobile-app">Plan my week →</Link>
           </>
         ) : (
-          "Free to use. No sign-up needed."
+          "Free to use. No account needed."
         )}
       </p>
     </div>

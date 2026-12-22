@@ -276,6 +276,8 @@
 }
 .village-saved-page .village-plan-list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 12px;
   gap: 20px;
 }
 .village-saved-page .village-plan-item {
@@ -422,7 +424,18 @@
     padding: 23px;
   }
   .village-saved-page .village-plan-item {
-    padding: 20px;
+    padding: clamp(12px, 4vw, 20px);
+    overflow-wrap: anywhere;
+  }
+  .village-saved-page .service-sources-compact {
+    padding: clamp(10px, 3.5vw, 18px);
+  }
+  .village-saved-page .village-progress-control select {
+    text-overflow: ellipsis;
+  }
+  .village-saved-page .village-source-action {
+    padding-inline: 13px;
+    gap: 8px;
   }
   .village-saved-toolbar p {
     font-size: 12px;
